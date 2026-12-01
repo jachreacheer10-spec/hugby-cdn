@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تجربة البحث بالمعنى — Hugby</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: #f8fafc; color: #0f172a; padding: 18px; }
+    .box { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 26px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.05); }
+    h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.6; }
+    .optin-card { background: #f0fdfa; border: 1.5px dashed #0f766e; border-radius: 18px; padding: 14px; margin-bottom: 16px; }
+    .btn { border: none; border-radius: 999px; padding: 10px 18px; font-family: 'Cairo', sans-serif; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: .18s; }
+    .btn-primary { background: #0f766e; color: #fff; }
+    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .prog-wrap { margin-top: 10px; display: none; }
+    .prog-track { height: 8px; background: #ccfbf1; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; width: 0%; background: #0f766e; transition: width .2s; }
+    .prog-text { font-size: 12px; font-weight: 700; color: #0f766e; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    input { flex: 1; padding: 11px 16px; border: 1.5px solid #cbd5e1; border-radius: 999px; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 600; outline: none; }
+    input:focus { border-color: #0f766e; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip:hover { background: #0f172a; color: #fff; }
+    .res-item { border: 1px solid #e2e8f0; border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; background: #fff; }
+    .res-item.top { border-color: #0f766e; background: #f0fdfa; }
+    .res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; font-weight: 800; color: #0f766e; }
+    .score { background: #0f766e; color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; }
+    .res-ans { font-size: 14px; line-height: 1.7; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🧠 تجربة البحث الذكي بالمعنى — Hugby</h1>
+    <p class="sub">يفهم معنى السؤال بالعربية والإنجليزية حتى لو اختلفت الكلمات تماماً عن النص المخزّن.</p>
+
+    <div class="optin-card" id="optinCard">
+      <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">
+        التحميل اختياري بعلم التلميذ (~115 ميغابايت تُحمّل مرة واحدة فقط وتُحفظ في المتصفح):
+      </div>
+      <button class="btn btn-primary" id="btnLoad">⬇️ تفعيل وتحميل نموذج البحث بالمعنى</button>
+      <div class="prog-wrap" id="progWrap">
+        <div class="prog-text" id="progText">جاري تجهيز النموذج...</div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input id="qInput" type="text" placeholder="اكتب سؤالك بالعربية أو الإنجليزية..." disabled>
+      <button class="btn btn-dark" id="btnSearch" disabled>بحث</button>
+    </div>
+
+    <div class="chips">
+      <button class="chip" data-q="كيفاش نعرف الوقت بالإنجليزية؟">كيفاش نعرف الوقت بالإنجليزية؟</button>
+      <button class="chip" data-q="what is the capital of Algeria?">what is the capital of Algeria?</button>
+      <button class="chip" data-q="ما هو مثلي العدد 9؟">ما هو مثلي العدد 9؟</button>
+      <button class="chip" data-q="how to use present simple?">how to use present simple?</button>
+      <button class="chip" data-q="متى يكون الشكل الهندسي مضلعاً؟">متى يكون الشكل الهندسي مضلعاً؟</button>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script type="module">
+    import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+    env.allowLocalModels = false;
+
+    // قاعدة بيانات تجريبية (عربي + إنجليزي)
+    const KB = [
+      {
+        title: 'قاعدة الساعة بالإنجليزية (Telling the Time)',
+        text: 'السؤال عن الساعة والوقت باللغة الإنجليزية. What time is it? نستخدم o clock للساعة التامة و past بعد الساعة و to قبل الساعة.',
+        answer: '🕒 للسؤال عن الوقت بالإنجليزية نقول: What time is it? وللإجابة نستخدم o\'clock للتمام (It is 7 o\'clock)، و half past للنصف، و quarter past للربع.'
+      },
+      {
+        title: 'المضارع البسيط (Present Simple)',
+        text: 'زمن المضارع البسيط في الإنجليزية للعادات والروتين اليومي. Present simple tense for daily routines and habits. نضيف s للفعل مع he she it.',
+        answer: '📘 يُستخدم المضارع البسيط (Present Simple) للتعبير عن العادات والروتين اليومي؛ نترك الفعل كما هو مع I/You/We/They، ونضيف له s مع He/She/It.'
+      },
+      {
+        title: 'ضعف العدد ونصفه (رياضيات 2 ابتدائي)',
+        text: 'حساب ضعف العدد بجمعه مع نفسه، وحساب نصف العدد بتفكيكه إلى عددين متساويين. ضعف 9 هو 18.',
+        answer: '🔢 لإيجاد ضعف عدد نجمعه مع نفسه (مثال: ضعف 9 هو 9 + 9 = 18)، ولإيجاد نصفه نقسّمه إلى عددين متساويين (نصف 20 هو 10).'
+      },
+      {
+        title: 'التعرّف على المضلّعات (هندسة)',
+        text: 'المضلّع شكل هندسي مغلق كل حدوده قطع مستقيمة مثل المثلث والمربع والمستطيل، أما الدائرة فليست مضلّعاً.',
+        answer: '📐 المضلّع هو كل شكل مغلق جميع حدوده قطع مستقيمة (مثل المثلث والمربع والمستطيل). إذا كان مفتوحاً أو به خط منحنٍ فليس مضلّعاً.'
+      },
+      {
+        title: 'عاصمة الجزائر (جغرافيا)',
+        text: 'الجزائر العاصمة هي أكبر مدينة وعاصمة دولة الجزائر في شمال إفريقيا. Capital city of Algeria is Algiers.',
+        answer: '🏛️ عاصمة الجزائر هي الجزائر العاصمة (Algiers)، وتقع في شمال البلاد على ساحل البحر الأبيض المتوسط.'
+      }
+    ];
+
+    let extractor = null;
+    let kbVectors = [];
+
+    const btnLoad = document.getElementById('btnLoad');
+    const progWrap = document.getElementById('progWrap');
+    const progText = document.getElementById('progText');
+    const progFill = document.getElementById('progFill');
+    const qInput = document.getElementById('qInput');
+    const btnSearch = document.getElementById('btnSearch');
+    const resultsBox = document.getElementById('results');
+
+    function dot(a, b) {
+      let s = 0;
+      for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+      return s;
+    }
+
+    btnLoad.onclick = async () => {
+      btnLoad.disabled = true;
+      progWrap.style.display = 'block';
+      try {
+        extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', {
+          quantized: true,
+          progress_callback: (p) => {
+            if (p.status === 'progress' && p.total) {
+              const pct = Math.round((p.loaded / p.total) * 100);
+              progFill.style.width = pct + '%';
+              progText.textContent = `جاري التحميل: ${p.file} (${pct}%)`;
+            } else if (p.status === 'ready') {
+              progText.textContent = 'جاري فهرسة قاعدة البيانات...';
+            }
+          }
+        });
+
+        // حساب المتجهات لقاعدة البيانات التجريبية (لاحقاً تُحسب مسبقاً وتُحفظ في JSON)
+        kbVectors = [];
+        for (const item of KB) {
+          const out = await extractor('passage: ' + item.title + '. ' + item.text, { pooling: 'mean', normalize: true });
+          kbVectors.push(Array.from(out.data));
+        }
+
+        progFill.style.width = '100%';
+        progText.textContent = '✅ النموذج جاهز ومحفوظ في المتصفح (يعمل الآن بدون إنترنت)!';
+        btnLoad.textContent = '✅ تم التفعيل';
+        qInput.disabled = false;
+        btnSearch.disabled = false;
+        qInput.focus();
+      } catch (err) {
+        progText.textContent = '❌ تعذّر التحميل: ' + err.message;
+        btnLoad.disabled = false;
+      }
+    };
+
+    async function runSearch() {
+      const q = qInput.value.trim();
+      if (!q || !extractor) return;
+      resultsBox.innerHTML = '<div style="font-size:13px;color:#64748b;">جاري تحليل المعنى...</div>';
+      const t0 = performance.now();
+      const qOut = await extractor('query: ' + q, { pooling: 'mean', normalize: true });
+      const qVec = Array.from(qOut.data);
+
+      const scored = KB.map((item, idx) => ({
+        ...item,
+        score: dot(qVec, kbVectors[idx])
+      })).sort((a, b) => b.score - a.score);
+
+      const ms = Math.round(performance.now() - t0);
+      resultsBox.innerHTML = scored.slice(0, 3).map((r, i) => `
+        <div class="res-item ${i === 0 ? 'top' : ''}">
+          <div class="res-head">
+            <span>${i === 0 ? '🎯 أقرب نتيجة: ' : ''}${r.title}</span>
+            <span class="score">تطابق ${Math.round(r.score * 100)}% • ${ms}ms</span>
+          </div>
+          <div class="res-ans">${r.answer}</div>
+        </div>
+      `).join('');
+    }
+
+    btnSearch.onclick = runSearch;
+    qInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') runSearch(); });
+    document.querySelectorAll('.chip').forEach(c => {
+      c.onclick = () => {
+        if (qInput.disabled) { alert('اضغط أولاً على زر تفعيل النموذج في الأعلى.'); return; }
+        qInput.value = c.dataset.q;
+        runSearch();
+      };
+    });
+  </script>
+</body>
+</html>
