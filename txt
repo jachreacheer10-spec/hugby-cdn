@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Hugby</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--primary:#000;--bg-base:#fff;--bg-rgb:255,255,255;--sidebar-bg:#fafafa;--surface-solid:#fff;--hover-bg:rgba(0,0,0,.055);--text:#000;--text-muted:#525252;--user-bubble:#000;--user-text:#fff;--bot-bubble:#fff;--danger:#dc2626;--success:#15803d;--accent-teacher:#0f766e;--accent-teacher-soft:rgba(15,118,110,.10);--border-line:rgba(0,0,0,.12);--shadow:0 10px 28px -10px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.04);--island:#000;--island-text:#fff;--scroll-thumb:rgba(0,0,0,.20);--scroll-thumb-hover:rgba(0,0,0,.42);--safe-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme="dark"]{--primary:#fff;--bg-base:#000;--bg-rgb:0,0,0;--sidebar-bg:#0a0a0a;--surface-solid:#0f0f0f;--hover-bg:rgba(255,255,255,.09);--text:#fff;--text-muted:rgba(255,255,255,.65);--user-bubble:#fff;--user-text:#000;--bot-bubble:#121212;--danger:#ef4444;--success:#22c55e;--accent-teacher:#2dd4bf;--accent-teacher-soft:rgba(45,212,191,.14);--border-line:rgba(255,255,255,.15);--shadow:0 14px 36px rgba(0,0,0,.85);--island:#161616;--island-text:#fff;--scroll-thumb:rgba(255,255,255,.24);--scroll-thumb-hover:rgba(255,255,255,.50)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent;margin:8px 0}::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px}::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Cairo',sans-serif;background:var(--bg-base);color:var(--text);-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+.en{direction:ltr;unicode-bidi:embed;font-weight:800}svg.lucide{stroke-width:1.55;flex-shrink:0}
+.layout{display:flex;align-items:center;width:100vw;height:100dvh;overflow:hidden;position:relative;background:var(--bg-base)}
+.sidebar{width:264px;flex-shrink:0;height:calc(100dvh - 24px);margin:12px 12px 12px 0;border-radius:32px;background:var(--sidebar-bg);border:1px solid var(--border-line);display:flex;flex-direction:column;padding:14px 12px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;z-index:2;transition:width .34s cubic-bezier(.22,1,.36,1),border-radius .34s,margin .34s,padding .34s,opacity .24s}
+.sidebar::-webkit-scrollbar{display:none}.sidebar.dragging{cursor:grabbing;user-select:none}
+@media (min-width:821px){.sidebar.collapsed{width:64px;border-radius:999px;padding:14px 8px}.sidebar.collapsed .hide-on-collapse{display:none!important}.sidebar.collapsed .sidebar-header{justify-content:center}.sidebar.collapsed .new-chat-btn,.sidebar.collapsed .nav-btn{width:44px;height:44px;padding:0;border-radius:50%;justify-content:center;margin:0 auto}.sidebar.collapsed .sidebar-footer{border-top-color:transparent;align-items:center}}
+@media (max-width:820px){.sidebar{width:0;height:calc(100dvh - 20px - var(--safe-bottom));margin:10px 0 calc(10px + var(--safe-bottom)) 0;padding:14px 0;border-width:0;border-radius:32px;opacity:0}.layout.mobile-menu-open .sidebar{width:256px;margin:10px 10px calc(10px + var(--safe-bottom)) 0;padding:14px 12px;border-width:1px;opacity:1}.main-stage{flex:0 0 100vw!important;width:100vw!important;transition:border-radius .34s}.layout.mobile-menu-open .main-stage{border-top-right-radius:32px;border-bottom-right-radius:32px;overflow:hidden}}
+.sidebar-top{display:flex;flex-direction:column;gap:7px;min-width:232px;flex-shrink:0}.sidebar.collapsed .sidebar-top,.sidebar.collapsed .sidebar-footer{min-width:0}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 4px}
+.brand{display:flex;align-items:center;gap:10px;overflow:hidden;user-select:none}
+.mini-bot{width:34px;height:34px;border-radius:50%;flex-shrink:0;overflow:hidden;background:#000;border:1.5px solid var(--border-line);display:flex;align-items:center;justify-content:center;gap:5px}
+[data-theme="dark"] .mini-bot{background:#141414;border-color:rgba(255,255,255,.3)}.mini-bot.has-img{background:transparent!important;border:none!important}
+.mini-bot img{width:100%;height:100%;object-fit:contain}.mini-eye{width:3.5px;height:6px;border-radius:99px;background:#fff}
+.brand-name{font-weight:800;font-size:19px;white-space:nowrap;color:var(--text);user-select:none}
+.sidebar-toggle-btn{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}.sidebar-toggle-btn:hover{background:var(--hover-bg)}
+.new-chat-btn{width:100%;padding:9px 16px;border-radius:999px;background:var(--primary);color:var(--bg-base);border:none;display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer}.new-chat-btn:active{transform:scale(.96)}
+.nav-section-label{font-size:11px;font-weight:700;color:var(--text-muted);padding:0 12px;margin-top:4px}.nav-list{display:flex;flex-direction:column;gap:4px}
+.nav-btn{width:100%;padding:8px 12px;border-radius:999px;background:transparent;border:1px solid transparent;color:var(--text);display:flex;align-items:center;gap:12px;white-space:nowrap;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;text-align:right;transition:background .16s,border-color .16s}
+.nav-btn:hover{background:var(--hover-bg)}.nav-btn.teacher-highlight{background:var(--accent-teacher-soft);color:var(--accent-teacher)}
+.nav-btn.stage-active{background:var(--accent-teacher-soft);color:var(--accent-teacher);border-color:var(--accent-teacher)}
+.nav-btn .nav-text-wrap{display:flex;flex-direction:column;text-align:right;line-height:1.28;flex:1;min-width:0}.nav-sub{font-size:11px;font-weight:600;color:var(--text-muted)}
+.nav-badge{background:var(--hover-bg);color:var(--text);border:1px solid var(--border-line);font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px}
+.sidebar-footer{border-top:1px solid var(--border-line);padding:8px 0 4px;margin-top:auto;display:flex;flex-direction:column;gap:3px;min-width:232px;flex-shrink:0}
+.icon-slot{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.main-stage{flex:1;display:flex;flex-direction:column;height:100dvh;min-width:0;position:relative;background:var(--bg-base)}
+#dotCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.stage-content{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;width:100%}
+.mobile-push-dismiss{display:none;position:absolute;inset:0;z-index:40}
+@media (max-width:820px){.layout.mobile-menu-open .mobile-push-dismiss{display:block}}
+.top-strip{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 8px;flex-wrap:wrap}
+.top-right-group,.top-left-group{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border-line);background:var(--surface-solid);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}.icon-btn:hover{border-color:var(--primary)}
+.mobile-only{display:none}@media (max-width:820px){.mobile-only{display:flex}}
+.mode-switcher{display:inline-flex;align-items:center;background:var(--surface-solid);border:1px solid var(--border-line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.mode-tab{border:none;background:transparent;color:var(--text-muted);padding:5px 12px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:.22s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mode-tab.active{background:var(--primary);color:var(--bg-base)}.mode-tab.teacher-tab.active{background:var(--accent-teacher);color:#fff}[data-theme="dark"] .mode-tab.teacher-tab.active{color:#042f2e}
+.xp-pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface-solid);border:1px solid var(--border-line);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);color:var(--text)}.xp-pill:hover{border-color:var(--primary)}
+.status-pill{background:var(--island);color:var(--island-text);padding:5px 13px;border-radius:999px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;border:1px solid var(--border-line);box-shadow:var(--shadow)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#fff}.status-dot.active{animation:pulse .7s infinite alternate}.status-dot.teacher{background:var(--accent-teacher)}
+@keyframes pulse{from{transform:scale(.8);opacity:.45}to{transform:scale(1.4);opacity:1}}
+@media (max-width:600px){.status-pill{display:none}.mode-tab{padding:5px 9px;font-size:11.5px}}
+.teacher-progress-bar{display:none;width:calc(100% - 32px);max-width:728px;margin:2px auto 6px;background:var(--surface-solid);border:1.5px solid var(--accent-teacher);border-radius:20px;padding:9px 14px;box-shadow:var(--shadow)}
+.teacher-progress-bar.visible{display:block;animation:msgIn .2s ease}.tp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}
+.tp-title{color:var(--accent-teacher);display:inline-flex;align-items:center;gap:6px}.tp-exit{border:1px solid var(--border-line);background:var(--bg-base);color:var(--text-muted);padding:2px 10px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;cursor:pointer}.tp-exit:hover{color:var(--danger);border-color:var(--danger)}
+.tp-track{height:6px;border-radius:999px;background:var(--hover-bg);overflow:hidden}.tp-fill{height:100%;border-radius:999px;background:var(--accent-teacher);transition:width .35s ease}
+.tnav-card{width:100%;background:var(--surface-solid);border:1.5px solid var(--accent-teacher);border-radius:28px;padding:18px;box-shadow:var(--shadow);animation:msgIn .22s ease;direction:rtl}
+.tnav-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tnav-title-wrap{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--accent-teacher)}
+.tnav-back-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-line);background:var(--bg-base);color:var(--text);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer}.tnav-back-btn:hover{border-color:var(--accent-teacher);color:var(--accent-teacher)}
+.tnav-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--text-muted)}
+.tnav-crumb{background:var(--hover-bg);padding:3px 10px;border-radius:999px;cursor:pointer;border:none;color:var(--text);font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700}.tnav-crumb:hover{background:var(--accent-teacher-soft);color:var(--accent-teacher)}
+.tnav-sub{font-size:13px;color:var(--text-muted);margin-bottom:12px;font-weight:600}
+.tnav-quick-resume{width:100%;padding:10px 14px;margin-bottom:12px;border-radius:18px;border:1.5px dashed var(--accent-teacher);background:var(--accent-teacher-soft);color:var(--accent-teacher);font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tnav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px}.tnav-grid.list-mode{grid-template-columns:1fr}
+.tnav-tile{border:1px solid var(--border-line);background:var(--bg-base);color:var(--text);border-radius:20px;padding:12px 14px;text-align:right;cursor:pointer;font-family:'Cairo',sans-serif;transition:.16s;display:flex;flex-direction:column;gap:4px}
+.tnav-tile:hover{border-color:var(--accent-teacher);background:var(--accent-teacher-soft);transform:translateY(-1px)}.tnav-tile.empty-tile{opacity:.62}
+.tnav-tile-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:800}.tnav-tile-meta{font-size:11.5px;color:var(--text-muted);font-weight:600}
+.tnav-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--hover-bg);color:var(--text);white-space:nowrap}.tnav-pill.accent{background:var(--accent-teacher-soft);color:var(--accent-teacher)}
+.chat-area{flex:1;overflow-y:auto;padding:10px 18px 18px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:760px;margin:0 auto;scroll-behavior:smooth;transition:direction .2s}
+.chat-area.stream-ltr{direction:ltr}.chat-area.stream-rtl{direction:rtl}
+.msg-row{display:flex;flex-direction:column;max-width:92%;animation:msgIn .22s ease}@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-area.stream-rtl .msg-row.user,.chat-area:not(.stream-ltr) .msg-row.user{align-self:flex-start;align-items:flex-start}
+.chat-area.stream-rtl .msg-row.bot,.chat-area:not(.stream-ltr) .msg-row.bot{align-self:flex-end;align-items:flex-end;width:min(100%,580px)}
+.chat-area.stream-ltr .msg-row.user{align-self:flex-end;align-items:flex-end}.chat-area.stream-ltr .msg-row.bot{align-self:flex-start;align-items:flex-start;width:min(100%,580px)}
+.welcome-hero{margin:auto 0;text-align:center;padding:20px 14px;display:flex;flex-direction:column;align-items:center;border-radius:36px;direction:rtl}
+.hugby-face{width:92px;height:80px;border-radius:26px;background:#000;border:3px solid #000;box-shadow:0 16px 34px rgba(0,0,0,.20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;animation:floatBot 3.2s ease-in-out infinite;cursor:pointer}
+[data-theme="dark"] .hugby-face{background:#0a0a0a;border:3px solid #fff}.hugby-face.has-img{width:120px;height:120px;background:transparent!important;border:none!important;box-shadow:none!important}
+.hugby-face img{width:100%;height:100%;object-fit:contain}@keyframes floatBot{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.face-eyes{display:flex;gap:15px}.face-eye{width:9px;height:13px;border-radius:99px;background:#fff}.face-mouth{width:17px;height:6.5px;border-radius:0 0 12px 12px;background:#fff}
+.welcome-title{font-size:clamp(23px,6vw,27px);font-weight:800;margin-bottom:6px}
+.typewriter-box{min-height:46px;max-width:390px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding:4px 10px}
+.typewriter-text{font-size:14.5px;font-weight:700;line-height:1.65;text-shadow:0 0 14px rgba(var(--bg-rgb),1)}
+.type-cursor{display:inline-block;width:2.5px;height:17px;background:var(--primary);margin-right:4px;vertical-align:-3px;border-radius:2px;animation:blinkCursor .8s step-end infinite}@keyframes blinkCursor{0%,100%{opacity:1}50%{opacity:0}}
+.hero-pills-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+.welcome-audio-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1px solid var(--border-line);background:var(--surface-solid);color:var(--text);font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}.welcome-audio-pill:hover{background:var(--primary);color:var(--bg-base);border-color:var(--primary)}
+.welcome-audio-pill.teacher-cta{border-color:var(--accent-teacher);color:var(--accent-teacher);background:var(--accent-teacher-soft)}.welcome-audio-pill.teacher-cta:hover{background:var(--accent-teacher);color:#fff}
+.icon-chips-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:100%;max-width:500px}
+.icon-chip{height:50px;min-width:50px;border-radius:999px;background:var(--surface-solid);border:1px solid var(--border-line);color:var(--text);display:inline-flex;align-items:center;justify-content:center;padding:0 16px;gap:8px;cursor:pointer;user-select:none;box-shadow:var(--shadow);transition:all .24s ease;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:800}
+.icon-chip:hover{background:var(--primary);color:var(--bg-base);border-color:var(--primary);transform:translateY(-2px)}
+.chip-preview-desc{min-height:24px;margin-top:10px;font-size:13px;font-weight:600;color:var(--text-muted);opacity:0;transform:translateY(4px);transition:.22s}.chip-preview-desc.visible{opacity:1;transform:translateY(0)}
+.bubble{padding:13px 17px;border-radius:22px;font-size:15px;line-height:1.75;word-break:break-word;width:fit-content;max-width:100%}
+.msg-row.bot .bubble{background:var(--bot-bubble);color:var(--text);border:1px solid var(--border-line);border-bottom-right-radius:6px;box-shadow:var(--shadow)}
+.msg-row.bot.teacher-msg .bubble{border-color:var(--accent-teacher)}.msg-row.user .bubble{background:var(--user-bubble);color:var(--user-text);border-bottom-left-radius:6px;font-weight:600}
+.msg-line{display:block}.msg-line strong{font-weight:800}.msg-line.ltr{direction:ltr;text-align:left;font-family:system-ui,-apple-system,'Segoe UI','Cairo',sans-serif}.msg-line.rtl{direction:rtl;text-align:right}.msg-gap{height:8px}
+.quick-opts-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick-opt-btn{background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border-line);padding:7px 14px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.16s;box-shadow:var(--shadow)}.quick-opt-btn:hover{background:var(--primary);color:var(--bg-base);border-color:var(--primary)}
+.quick-opt-btn.ok-btn{border-color:var(--success);color:var(--success)}.quick-opt-btn.ok-btn:hover{background:var(--success);color:#fff}
+.quick-opt-btn.help-btn{border-color:#d97706;color:#b45309}[data-theme="dark"] .quick-opt-btn.help-btn{color:#fbbf24}.quick-opt-btn.help-btn:hover{background:#d97706;color:#fff}
+.fc-widget{margin-top:10px;width:100%;max-width:440px;background:var(--surface-solid);border:1.5px solid var(--border-line);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+.fc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--text-muted);gap:8px}
+.fc-cat{background:var(--hover-bg);padding:3px 10px;border-radius:999px;direction:ltr}.fc-body{background:var(--bg-base);border:1px solid var(--border-line);border-radius:18px;padding:18px 14px;text-align:center}
+.fc-word-row{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;margin-bottom:6px}.fc-word-en{font-size:22px;font-weight:800;font-family:system-ui,sans-serif}
+.fc-audio-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-line);background:var(--primary);color:var(--bg-base);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.fc-word-ar{font-size:16px;font-weight:800;margin-bottom:14px}.fc-example-box{border-top:1px dashed var(--border-line);padding-top:12px}
+.fc-ex-en{direction:ltr;text-align:left;font-size:14px;font-weight:600;font-family:system-ui,sans-serif;margin-bottom:4px}.fc-ex-ar{direction:rtl;text-align:right;font-size:13px;color:var(--text-muted)}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}.fc-nav-btn{flex:1;padding:8px 12px;border-radius:999px;border:1px solid var(--border-line);background:var(--surface-solid);color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer}.fc-nav-btn:hover{background:var(--primary);color:var(--bg-base);border-color:var(--primary)}
+.mm-widget{margin-top:10px;width:100%;background:var(--surface-solid);border:1.5px solid var(--border-line);border-radius:26px;padding:16px;box-shadow:var(--shadow)}
+.mm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.mm-tag{font-size:11.5px;font-weight:800;color:var(--text-muted);display:inline-flex;align-items:center;gap:6px}.mm-actions{display:flex;gap:6px}
+.mm-act-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-line);background:var(--bg-base);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}.mm-act-btn:hover{background:var(--primary);color:var(--bg-base);border-color:var(--primary)}
+.mm-root{background:var(--primary);color:var(--bg-base);border-radius:20px;padding:13px 16px;text-align:center;margin-bottom:14px}.mm-root-title{font-size:16px;font-weight:800;line-height:1.4}.mm-root-sub{font-size:12px;opacity:.82;margin-top:3px;direction:ltr;font-family:system-ui,sans-serif}
+.mm-tree{position:relative;padding-right:16px;border-right:2px solid var(--border-line);display:flex;flex-direction:column;gap:10px}.mm-branch{position:relative}
+.mm-branch::before{content:'';position:absolute;right:-16px;top:20px;width:14px;height:2px;background:var(--border-line)}
+.mm-branch-head{width:100%;border:1px solid var(--border-line);background:var(--bg-base);color:var(--text);border-radius:16px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;text-align:right}.mm-branch-head:hover{border-color:var(--primary)}
+.mm-branch-meta{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)}.mm-chev{transition:transform .22s}.mm-branch.open .mm-chev{transform:rotate(180deg)}
+.mm-leaves{display:none;margin-top:8px;margin-right:12px;padding-right:12px;border-right:1.5px dashed var(--border-line);flex-direction:column;gap:6px}.mm-branch.open .mm-leaves{display:flex}
+.mm-leaf{background:var(--surface-solid);border:1px solid var(--border-line);border-radius:14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mm-leaf.speakable{cursor:pointer}.mm-leaf.speakable:hover{border-color:var(--primary)}
+.mm-leaf-content{flex:1;min-width:0}.mm-leaf-main{font-size:13.5px;font-weight:700;line-height:1.5;word-break:break-word}.mm-leaf-main.ltr{direction:ltr;text-align:left;font-family:system-ui,sans-serif}.mm-leaf-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.mm-modal{display:none;position:fixed;inset:0;z-index:90;background:var(--bg-base);flex-direction:column;padding:16px 18px calc(18px + var(--safe-bottom));overflow-y:auto}.mm-modal.open{display:flex}
+.mm-modal-bar,.mm-modal-body{max-width:780px;width:100%;margin:0 auto}.mm-modal-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.history-backdrop{display:none;position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}.history-backdrop.open{display:flex}
+.history-modal{width:100%;max-width:520px;max-height:84dvh;background:var(--surface-solid);border:1px solid var(--border-line);border-radius:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;animation:msgIn .2s ease}
+.history-head{padding:16px 18px;border-bottom:1px solid var(--border-line);display:flex;align-items:center;justify-content:space-between;gap:10px}.history-head-title{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800}.history-head-actions{display:flex;align-items:center;gap:6px}
+.history-pill-btn{border:1px solid var(--border-line);background:var(--bg-base);color:var(--text);padding:6px 12px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.history-pill-btn.danger{color:var(--danger);border-color:rgba(220,38,38,.28)}.history-pill-btn.danger.confirm{background:var(--danger);color:#fff;border-color:var(--danger)}
+.history-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.history-empty{text-align:center;padding:36px 18px;color:var(--text-muted);font-size:13.5px;font-weight:600}
+.history-item{border:1px solid var(--border-line);background:var(--bg-base);border-radius:20px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}.history-item:hover,.history-item.active{border-color:var(--primary)}.history-item.active{background:var(--hover-bg)}
+.history-item-info{flex:1;min-width:0}.history-item-title{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item-meta{font-size:11.5px;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.history-del-btn{border:1px solid var(--border-line);background:var(--surface-solid);color:var(--text-muted);padding:5px 10px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}.history-del-btn:hover{color:var(--danger)}.history-del-btn.confirm{background:var(--danger);color:#fff;border-color:var(--danger)}
+.badges-row{display:flex;flex-wrap:wrap;gap:6px}.badge-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--border-line);background:var(--bg-base)}.badge-chip.unlocked{border-color:var(--accent-teacher);background:var(--accent-teacher-soft);color:var(--accent-teacher)}
+.report-box{border:1px solid var(--border-line);background:var(--bg-base);border-radius:20px;padding:13px 15px}.report-box h4{font-size:13.5px;font-weight:800;margin-bottom:6px}.report-box p,.report-box li{font-size:13px;color:var(--text-muted);line-height:1.65}.report-box ul{padding-right:18px}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.report-btn{flex:1;min-width:140px;padding:10px 14px;border-radius:999px;border:1px solid var(--border-line);background:var(--primary);color:var(--bg-base);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer}.report-btn.wa{background:#15803d;color:#fff;border-color:#15803d}
+#mmPrintArea{display:none}.pdf-fc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}.pdf-fc-card{border:1.5px solid #000;border-radius:14px;padding:12px;page-break-inside:avoid}
+@media print{body.printing-mm .layout,body.printing-mm .mm-modal,body.printing-mm .history-backdrop,body.printing-mm #toast{display:none!important}body.printing-mm{overflow:visible!important;height:auto!important;background:#fff!important;color:#000!important}body.printing-mm #mmPrintArea{display:block!important;padding:14px;color:#000!important}body.printing-mm .mm-toolbar,body.printing-mm .mm-leaf-audio{display:none!important}body.printing-mm .mm-leaves{display:flex!important}body.printing-mm .mm-widget{box-shadow:none!important;border:1.5px solid #000!important}body.printing-mm .mm-root{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.check-widget{margin-top:10px;width:100%;max-width:460px;background:var(--surface-solid);border:1.5px solid var(--primary);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow)}
+.check-title{font-size:13px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px}.check-q{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;font-weight:700;margin-bottom:10px}
+.check-input-row{display:flex;gap:8px;direction:ltr}.check-input{flex:1;border:1.5px solid var(--border-line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--bg-base);color:var(--text);outline:none}.check-input:focus{border-color:var(--primary)}
+.check-btn{padding:8px 16px;border-radius:999px;border:none;background:var(--primary);color:var(--bg-base);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.check-feedback{margin-top:8px;font-size:13px;font-weight:700;min-height:20px}.check-feedback.ok{color:var(--success)}.check-feedback.err{color:var(--danger)}
+.msg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;padding:0 4px}
+.tool-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);background:var(--surface-solid);border:1px solid var(--border-line);padding:4px 12px;border-radius:999px;cursor:pointer;font-family:'Cairo',sans-serif}
+.star-rating-bar{display:inline-flex;align-items:center;gap:3px;background:var(--surface-solid);border:1px solid var(--border-line);padding:3px 9px;border-radius:999px}
+.star-btn{background:transparent;border:none;cursor:pointer;color:var(--text-muted);font-size:15px;line-height:1;padding:1px;transition:.14s}.star-btn:hover,.star-btn.active{color:#f59e0b;transform:scale(1.15)}
+.star-badge-text{font-size:11px;font-weight:700;color:var(--text-muted);margin-right:4px}
+.typing{display:inline-flex;gap:5px;padding:4px 2px}.typing span{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:bounce 1.2s infinite ease-in-out}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1.1);opacity:1}}
+.composer-wrap{flex-shrink:0;width:100%;max-width:760px;margin:0 auto;padding:8px 16px calc(14px + var(--safe-bottom))}
+.composer{display:flex;align-items:center;gap:8px;background:var(--surface-solid);border:1.5px solid var(--border-line);border-radius:999px;padding:6px 8px;box-shadow:var(--shadow)}
+.composer:focus-within{border-color:var(--primary)}.composer.teacher-focus:focus-within{border-color:var(--accent-teacher)}
+.composer input{flex:1;min-width:0;border:none;background:transparent;color:var(--text);padding:9px 12px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;outline:none}.composer input::placeholder{color:var(--text-muted);font-weight:500}
+.send-btn{width:40px;height:40px;border-radius:50%;border:none;flex-shrink:0;background:var(--primary);color:var(--bg-base);display:flex;align-items:center;justify-content:center;cursor:pointer}.mic-btn.recording{background:var(--danger)!important;color:#fff!important}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-14px);background:var(--primary);color:var(--bg-base);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.admin-metrics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.metric-card{background:var(--bg-base);border:1px solid var(--border-line);border-radius:18px;padding:12px;text-align:center}.metric-val{font-size:20px;font-weight:800}.metric-lbl{font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.pin-input{width:100%;text-align:center;letter-spacing:8px;font-size:22px;font-weight:800;padding:12px;border-radius:18px;border:1.5px solid var(--border-line);background:var(--bg-base);color:var(--text);outline:none;font-family:'Cairo',sans-serif}.pin-input:focus{border-color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="layout" id="appLayout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-header">
+        <div class="brand hide-on-collapse" onclick="handleSecretAdminTap()" style="cursor:pointer;">
+          <div class="mini-bot" id="miniAvatar"><span class="mini-eye"></span><span class="mini-eye"></span></div>
+          <span class="brand-name" id="appTitle">Hugby</span>
+        </div>
+        <button class="sidebar-toggle-btn" onclick="handleSidebarToggle()" title="طي / توسيع القائمة"><i data-lucide="panel-right" style="width:20px;height:20px"></i></button>
+      </div>
+
+      <button class="new-chat-btn" onclick="startNewChat()" title="محادثة جديدة"><i data-lucide="square-pen" style="width:18px;height:18px"></i><span class="hide-on-collapse">محادثة جديدة</span></button>
+
+      <button class="nav-btn teacher-highlight" onclick="setAppMode('teacher', true)" title="Hugby6.1 Teacher">
+        <i data-lucide="graduation-cap" style="width:19px;height:19px"></i>
+        <div class="nav-text-wrap hide-on-collapse"><span>Hugby6.1 Teacher</span><span class="nav-sub">جميع الأطوار والمواد</span></div>
+      </button>
+
+      <button class="nav-btn" onclick="openHistoryModal()" title="سجل المحادثات">
+        <i data-lucide="history" style="width:19px;height:19px"></i>
+        <div class="nav-text-wrap hide-on-collapse"><span>سجل المحادثات</span><span class="nav-sub">الرجوع لمحادثاتك السابقة</span></div>
+        <span class="nav-badge hide-on-collapse" id="historyCountBadge">0</span>
+      </button>
+
+      <div class="nav-section-label hide-on-collapse">الأطوار الدراسية</div>
+      <div class="nav-list">
+        <button class="nav-btn" id="stageBtnPrimary" onclick="selectStageFromSidebar('الابتدائي')" title="الطور الابتدائي">
+          <i data-lucide="backpack" style="width:19px;height:19px"></i>
+          <div class="nav-text-wrap hide-on-collapse"><span>الطور الابتدائي</span><span class="nav-sub">السنة 1 إلى 5 ابتدائي</span></div>
+        </button>
+
+        <button class="nav-btn" id="stageBtnMiddle" onclick="selectStageFromSidebar('المتوسط')" title="الطور المتوسط">
+          <i data-lucide="book-open" style="width:19px;height:19px"></i>
+          <div class="nav-text-wrap hide-on-collapse"><span>الطور المتوسط</span><span class="nav-sub">السنة 1 إلى 4 متوسط</span></div>
+        </button>
+
+        <button class="nav-btn" id="stageBtnHigh" onclick="selectStageFromSidebar('الثانوي')" title="الطور الثانوي">
+          <i data-lucide="award" style="width:19px;height:19px"></i>
+          <div class="nav-text-wrap hide-on-collapse"><span>الطور الثانوي</span><span class="nav-sub">السنة 1 إلى 3 ثانوي</span></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="nav-btn" id="btnSemanticToggle" onclick="toggleSemanticBrain()" title="الفهم الذكي بالمعنى">
+        <span class="icon-slot" id="semIconWrap"><i data-lucide="brain" style="width:19px;height:19px"></i></span>
+        <div class="nav-text-wrap hide-on-collapse"><span id="semLabel">تفعيل الفهم الذكي</span><span class="nav-sub" id="semSub">اختياري (115 MB مرة واحدة)</span></div>
+      </button>
+      <button class="nav-btn" onclick="toggleMute()" title="الصوت">
+        <span class="icon-slot" id="muteIconWrap"><i data-lucide="volume-2" style="width:19px;height:19px"></i></span>
+        <span class="hide-on-collapse" id="muteLabel">الصوت مفعّل</span>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()" title="المظهر">
+        <span class="icon-slot" id="themeIconWrap"><i data-lucide="moon" style="width:19px;height:19px"></i></span>
+        <span class="hide-on-collapse" id="themeLabel">الوضع الداكن</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-stage" id="mainStage">
+    <canvas id="dotCanvas"></canvas>
+    <div class="mobile-push-dismiss" onclick="closeMobileSidebar()"></div>
+    <div class="stage-content">
+      <div class="top-strip">
+        <div class="top-right-group">
+          <button class="icon-btn mobile-only" onclick="toggleMobileSidebar()" title="القائمة"><i data-lucide="panel-right" style="width:19px;height:19px"></i></button>
+          <div class="mode-switcher" role="tablist">
+            <button type="button" class="mode-tab active" id="tabAssistant" onclick="setAppMode('assistant', false)">Hugby</button>
+            <button type="button" class="mode-tab teacher-tab" id="tabTeacher" onclick="setAppMode('teacher', true)"><i data-lucide="graduation-cap" style="width:14px;height:14px"></i><span class="en">6.1 Teacher</span></button>
+          </div>
+        </div>
+        <div class="top-left-group">
+          <button type="button" class="icon-btn" onclick="toggleTheme()" title="الوضع الداكن / النهاري" style="width:34px;height:34px"><span class="icon-slot" id="topThemeIconWrap"><i data-lucide="moon" style="width:17px;height:17px"></i></span></button>
+          <button type="button" class="xp-pill" onclick="openParentReportModal()" title="نقاطك وتقرير الولي"><span id="streakDisplay">🔥 1</span><span>•</span><span id="xpDisplay">★ 0</span></button>
+          <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText" class="en">Ready</span></div>
+        </div>
+      </div>
+
+      <div class="teacher-progress-bar" id="teacherProgressBar">
+        <div class="tp-top"><span class="tp-title" id="tpStageText">Hugby6.1 Teacher</span><button type="button" class="tp-exit" onclick="exitTeacherLesson()">تغيير الدرس</button></div>
+        <div class="tp-track"><div class="tp-fill" id="tpFill" style="width:25%"></div></div>
+      </div>
+
+      <div id="toast"></div>
+
+      <main class="chat-area stream-rtl" id="chatArea">
+        <div class="welcome-hero" id="welcomeHero">
+          <div class="hugby-face" id="heroAvatar" onclick="playHugbyWelcome_(true)" title="اسمع ترحيب هاغبي">
+            <div class="face-eyes"><span class="face-eye"></span><span class="face-eye"></span></div>
+            <div class="face-mouth"></div>
+          </div>
+          <div class="welcome-title">أهلاً! أنا <span class="en">Hugby</span></div>
+          <div class="typewriter-box"><span class="typewriter-text"><span id="typeTarget"></span><span class="type-cursor"></span></span></div>
+          <div class="hero-pills-row">
+            <button type="button" class="welcome-audio-pill" onclick="playHugbyWelcome_(true)"><i data-lucide="volume-2" style="width:15px;height:15px"></i><span>اسمع ترحيب هاغبي</span></button>
+            <button type="button" class="welcome-audio-pill teacher-cta" onclick="setAppMode('teacher', true)"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><span>ابدأ حصة مع Hugby6.1 Teacher</span></button>
+          </div>
+          <div class="icon-chips-row" id="chipsRow">
+            <button type="button" class="icon-chip" onclick="selectStageFromSidebar('الابتدائي')"><i data-lucide="backpack" style="width:18px;height:18px"></i><span>الابتدائي</span></button>
+            <button type="button" class="icon-chip" onclick="selectStageFromSidebar('المتوسط')"><i data-lucide="book-open" style="width:18px;height:18px"></i><span>المتوسط</span></button>
+            <button type="button" class="icon-chip" onclick="selectStageFromSidebar('الثانوي')"><i data-lucide="award" style="width:18px;height:18px"></i><span>الثانوي</span></button>
+          </div>
+          <div class="chip-preview-desc" id="chipPreviewDesc"></div>
+        </div>
+      </main>
+
+      <div class="composer-wrap">
+        <div class="composer" id="composerBox">
+          <button class="icon-btn mic-btn" id="btnMic" onclick="startVoiceInput()" style="border:none;background:transparent;box-shadow:none;" title="تحدث بالعربية"><i data-lucide="audio-lines" style="width:19px;height:19px"></i></button>
+          <input type="text" id="chatInput" placeholder="اكتب سؤالك الدراسي في أي مادة أو طور..." onkeypress="if(event.key==='Enter') sendMessage()">
+          <button class="send-btn" onclick="sendMessage()" title="إرسال"><i data-lucide="arrow-up" style="width:19px;height:19px"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تقرير الولي -->
+<div class="history-backdrop" id="parentReportBackdrop" onclick="if(event.target===this) closeParentReportModal()">
+  <div class="history-modal">
+    <div class="history-head"><div class="history-head-title"><i data-lucide="clipboard-check" style="width:18px;height:18px"></i><span>تقرير الولي الأسبوعي</span></div><button class="icon-btn" style="width:34px;height:34px;box-shadow:none;" onclick="closeParentReportModal()" title="إغلاق"><i data-lucide="x" style="width:16px;height:16px"></i></button></div>
+    <div class="history-list" id="parentReportBody"></div>
+  </div>
+</div>
+
+<!-- نافذة سجل المحادثات -->
+<div class="history-backdrop" id="historyBackdrop" onclick="if(event.target===this) closeHistoryModal()">
+  <div class="history-modal">
+    <div class="history-head"><div class="history-head-title"><i data-lucide="history" style="width:18px;height:18px"></i><span>سجل المحادثات</span></div><div class="history-head-actions"><button class="history-pill-btn danger" id="clearAllHistBtn" onclick="clearAllHistory(this)">مسح الكل</button><button class="icon-btn" style="width:34px;height:34px;box-shadow:none;" onclick="closeHistoryModal()" title="إغلاق"><i data-lucide="x" style="width:16px;height:16px"></i></button></div></div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<!-- نافذة دخول المشرف -->
+<div class="history-backdrop" id="adminPinBackdrop" onclick="if(event.target===this) closeAdminPinModal()">
+  <div class="history-modal" style="max-width:340px;">
+    <div class="history-head"><div class="history-head-title"><i data-lucide="shield-check" style="width:18px;height:18px"></i><span>دخول المشرف</span></div><button class="icon-btn" style="width:34px;height:34px;box-shadow:none;" onclick="closeAdminPinModal()" title="إغلاق"><i data-lucide="x" style="width:16px;height:16px"></i></button></div>
+    <div style="padding:18px;display:flex;flex-direction:column;gap:12px;"><input type="password" id="adminPinInput" class="pin-input" maxlength="12" placeholder="••••" onkeypress="if(event.key==='Enter') verifyAdminPin()"><button class="new-chat-btn" style="justify-content:center;" onclick="verifyAdminPin()">فتح لوحة القياس</button></div>
+  </div>
+</div>
+
+<!-- نافذة مقياس التعلم للمشرف -->
+<div class="history-backdrop" id="adminMetricsBackdrop" onclick="if(event.target===this) closeAdminMetricsModal()">
+  <div class="history-modal">
+    <div class="history-head"><div class="history-head-title"><i data-lucide="activity" style="width:18px;height:18px"></i><span>مقياس تعلّم Hugby (خاص)</span></div><div class="history-head-actions"><button class="history-pill-btn danger" onclick="resetAdminLearningData(this)">تصفير</button><button class="icon-btn" style="width:34px;height:34px;box-shadow:none;" onclick="closeAdminMetricsModal()" title="إغلاق"><i data-lucide="x" style="width:16px;height:16px"></i></button></div></div>
+    <div class="history-list" id="adminMetricsBody"></div>
+  </div>
+</div>
+
+<!-- نافذة الخريطة الذهنية -->
+<div class="mm-modal" id="mmModal">
+  <div class="mm-modal-bar"><span style="font-weight:800;font-size:15px;">عرض الخريطة الذهنية</span><div style="display:flex;gap:8px;"><button class="icon-btn" id="mmModalPrintBtn" title="طباعة"><i data-lucide="printer" style="width:18px;height:18px"></i></button><button class="icon-btn" onclick="closeMindMapModal()" title="إغلاق"><i data-lucide="x" style="width:18px;height:18px"></i></button></div></div>
+  <div class="mm-modal-body" id="mmModalBody"></div>
+</div>
+<div id="mmPrintArea"></div>
+<script>
+const GITHUB_CDN_BASE = 'https://jachreacheer10-spec.github.io/hugby-cdn/';
+const GITHUB_DB_URL = GITHUB_CDN_BASE + 'hugby_db.json';
+const TEACHER_MANIFEST_URL = GITHUB_CDN_BASE + 'teacher_manifest.json';
+const KB_MANIFEST_URL = GITHUB_CDN_BASE + 'kb_manifest.json';
+const EMBEDDINGS_URL = GITHUB_CDN_BASE + 'embeddings.json';
+const SEMANTIC_PREF_KEY = 'hugby_semantic_enabled_v1';
+const ACTIVE_STAGE_KEY = 'hugby_active_stage_v1';
+const CDN_CACHE_KEY = 'hugby_cdn_db_v3', MANIFEST_CACHE_KEY = 'hugby_teacher_manifest_v1';
+const SHARD_CACHE_PREFIX = 'hugby_shard_v1_', TEACHER_PREF_KEY = 'hugby_teacher_pref_v1';
+const SESSIONS_KEY = 'hugby_sessions_v1', LOCAL_KB_KEY = 'hugby_local_kb_v2', LOCAL_KB_VER = '2026.11.28.3';
+const LEARNED_QA_KEY = 'hugby_learned_persona_v1', REJECTED_QA_KEY = 'hugby_rejected_qa_v1';
+const METRICS_KEY = 'hugby_learning_metrics_v1', GAMIFY_KEY = 'hugby_gamification_v1', DEVICE_ID_KEY = 'hugby_device_uid_v1';
+const DEFAULT_WELCOME_TEXT = 'مرحباً! أنا هاغبي مساعدك التعليمي الرقمي، اختر طورك الدراسي أو اكتب سؤالك!';
+
+let hugbyCdnDb = null, botConfig = {}, appMode = 'assistant';
+let teacherManifest = null, kbManifest = null, kbMemoryShards = {};
+let semanticExtractor = null, semanticDb = null, semanticReady = false, semanticLoading = false;
+let teacherNav = { stage: null, year: null, subject: null, seq: null, shardData: null, loading: false };
+let teacherState = { active: false, lesson: null, stage: 0, explainLevel: 0, practiceTries: 0, useTries: 0, usedReveal: false };
+let isMuted = false, redrawStaticDots = null, sessions = [], currentSessionId = null;
+let lastUserPromptForBot = '', pendingClarificationPrompt = '', adminSessionToken = '';
+let secretTapCount = 0, secretTapTimer = null, welcomeAudioEl = null, welcomePlayedOnce = false;
+
+function hasGas_() { return typeof google !== 'undefined' && google.script && google.script.run; }
+function stripDomainPrefix_(t) { return String(t || '').replace(/^\s*(?:\*\*?)?\[[^\]]+\](?:\*\*)?\s*\n+/u, '').trim(); }
+
+/* =========================================================
+   التنقل السريع للأطوار الثلاثة من الشريط الجانبي
+   ========================================================= */
+function updateSidebarStageActive_(stageName) {
+  const map = { 'الابتدائي': 'stageBtnPrimary', 'المتوسط': 'stageBtnMiddle', 'الثانوي': 'stageBtnHigh' };
+  Object.values(map).forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('stage-active'); });
+  if (stageName && map[stageName]) {
+    const el = document.getElementById(map[stageName]);
+    if (el) el.classList.add('stage-active');
+  }
+}
+
+function selectStageFromSidebar(stageName) {
+  try { localStorage.setItem(ACTIVE_STAGE_KEY, stageName); } catch (e) {}
+  updateSidebarStageActive_(stageName);
+  teacherNav = { stage: stageName, year: null, subject: null, seq: null, shardData: null, loading: false };
+  exitTeacherLesson(true);
+  setAppMode('teacher', true);
+  if (teacherManifest) renderTeacherNavigator_();
+  else loadTeacherManifest_(() => renderTeacherNavigator_());
+  closeMobileSidebar();
+}
+
+/* =========================================================
+   محرك المطابقة الضبابية (فهم الأخطاء الإملائية بدون نماذج)
+   ========================================================= */
+function normalizeFuzzy_(t) {
+  return String(t || '')
+    .toLowerCase()
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[\u064B-\u065F\u0670ـ]/g, '')
+    .replace(/(.)\1{2,}/g, '$1')
+    .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripArPrefix_(w) {
+  if (!w || w.length <= 4) return w;
+  if (/^(وال|بال|كال|فال)/.test(w) && w.length >= 6) return w.slice(3);
+  if (/^(ال|لل)/.test(w) && w.length >= 5) return w.slice(2);
+  return w;
+}
+
+function damerauLevenshtein_(a, b, maxDist) {
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > maxDist) return maxDist + 1;
+  if (a === b) return 0;
+  const d = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = 0; i <= m; i++) d[i][0] = i;
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    let rowMin = maxDist + 1;
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let val = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        val = Math.min(val, d[i - 2][j - 2] + 1);
+      }
+      d[i][j] = val;
+      if (val < rowMin) rowMin = val;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+  }
+  return d[m][n];
+}
+
+function fuzzyWordScore_(rawA, rawB) {
+  const a = stripArPrefix_(rawA), b = stripArPrefix_(rawB);
+  if (!a || !b) return 0;
+  if (a === b) return 1.0;
+  if (a.length >= 4 && (b.startsWith(a) || a.startsWith(b))) return 0.90;
+  const maxLen = Math.max(a.length, b.length);
+  const maxDist = maxLen <= 3 ? 0 : (maxLen <= 5 ? 1 : (maxLen <= 9 ? 2 : 3));
+  if (maxDist === 0) return 0;
+  const dist = damerauLevenshtein_(a, b, maxDist);
+  return dist <= maxDist ? (1 - dist / maxLen) : 0;
+}
+
+function diceSimilarity_(strA, strB) {
+  const a = strA.replace(/\s+/g, ''), b = strB.replace(/\s+/g, '');
+  if (a.length < 3 || b.length < 3) return 0;
+  if (a === b) return 1;
+  const bigrams = new Map();
+  for (let i = 0; i < a.length - 1; i++) {
+    const bg = a.slice(i, i + 2);
+    bigrams.set(bg, (bigrams.get(bg) || 0) + 1);
+  }
+  let hits = 0;
+  for (let i = 0; i < b.length - 1; i++) {
+    const bg = b.slice(i, i + 2);
+    const cnt = bigrams.get(bg) || 0;
+    if (cnt > 0) { hits++; bigrams.set(bg, cnt - 1); }
+  }
+  return (2 * hits) / (a.length + b.length - 2);
+}
+
+/* =========================================================
+   IndexedDB + الفهم الدلالي الاختياري (Embeddings)
+   ========================================================= */
+function openHugbyIdb_() {
+  return new Promise(resolve => {
+    if (!window.indexedDB) { resolve(null); return; }
+    const req = indexedDB.open('HugbyShardsDB', 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('shards')) db.createObjectStore('shards');
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function idbGet_(key) {
+  const db = await openHugbyIdb_();
+  if (!db) return null;
+  return new Promise(resolve => {
+    const tx = db.transaction('shards', 'readonly'), req = tx.objectStore('shards').get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function idbSet_(key, val) {
+  const db = await openHugbyIdb_();
+  if (!db) return;
+  return new Promise(resolve => {
+    const tx = db.transaction('shards', 'readwrite');
+    tx.objectStore('shards').put(val, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => resolve();
+  });
+}
+
+function updateSemanticUI_(title, sub, active = false) {
+  const lbl = document.getElementById('semLabel'), sb = document.getElementById('semSub'), btn = document.getElementById('btnSemanticToggle');
+  if (lbl) lbl.textContent = title;
+  if (sb) sb.textContent = sub;
+  if (btn) btn.classList.toggle('teacher-highlight', active);
+}
+
+async function toggleSemanticBrain() {
+  if (semanticReady) { showToast('الفهم الذكي مفعّل ويعمل بدون إنترنت!'); return; }
+  if (semanticLoading) { showToast('جاري التجهيز، يرجى الانتظار...'); return; }
+  if (localStorage.getItem(SEMANTIC_PREF_KEY) !== '1') {
+    if (!confirm('سيتم تحميل نموذج الفهم الذكي (115 ميغابايت) مرة واحدة فقط وحفظه في متصفحك ليعمل بعدها بدون إنترنت. هل تريد المتابعة؟')) return;
+  }
+  await initSemanticEngine_(false);
+}
+
+async function initSemanticEngine_(silent = false) {
+  if (semanticReady || semanticLoading) return;
+  semanticLoading = true;
+  updateSemanticUI_('جاري التفعيل...', 'تحميل ملف المتجهات...', false);
+  try {
+    const cachedEmb = await idbGet_('embeddings_db');
+    if (cachedEmb && Array.isArray(cachedEmb.items)) semanticDb = cachedEmb;
+    fetch(EMBEDDINGS_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(async data => { if (data && Array.isArray(data.items)) { semanticDb = data; await idbSet_('embeddings_db', data); } })
+      .catch(() => {});
+    if (!semanticDb) {
+      const r = await fetch(EMBEDDINGS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) { semanticDb = await r.json(); await idbSet_('embeddings_db', semanticDb); }
+    }
+    if (!semanticDb || !Array.isArray(semanticDb.items) || !semanticDb.items.length) {
+      throw new Error('ملف embeddings.json غير موجود بعد على GitHub');
+    }
+    const tf = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    tf.env.allowLocalModels = false;
+    semanticExtractor = await tf.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', {
+      quantized: true,
+      progress_callback: (p) => {
+        if (p.status === 'progress' && p.total) {
+          const pct = Math.round((p.loaded / p.total) * 100);
+          updateSemanticUI_('جاري التحميل... ' + pct + '%', 'يُحفظ مرة واحدة فقط', false);
+        }
+      }
+    });
+    semanticReady = true;
+    semanticLoading = false;
+    try { localStorage.setItem(SEMANTIC_PREF_KEY, '1'); } catch (e) {}
+    updateSemanticUI_('الفهم الذكي مفعّل', 'يعمل أوفلاين (' + semanticDb.items.length + ' معلومة)', true);
+    if (!silent) showToast('تم تفعيل الفهم الذكي بنجاح!');
+  } catch (err) {
+    semanticLoading = false;
+    updateSemanticUI_('تفعيل الفهم الذكي', 'اختياري (115 MB مرة واحدة)', false);
+    if (!silent) showToast('تعذر التفعيل: ' + err.message);
+  }
+}
+
+async function searchSemanticEmbeddings_(rawText) {
+  if (!semanticReady || !semanticExtractor || !semanticDb || !Array.isArray(semanticDb.items)) return null;
+  const qOut = await semanticExtractor('query: ' + rawText, { pooling: 'mean', normalize: true });
+  const qVec = qOut.data, scale = semanticDb.scale || 1000;
+  let bestScore = -1, secondScore = -1, bestItem = null;
+  for (let i = 0; i < semanticDb.items.length; i++) {
+    const it = semanticDb.items[i], vec = it.v;
+    if (!vec || vec.length !== qVec.length) continue;
+    let dot = 0;
+    for (let j = 0; j < vec.length; j++) dot += qVec[j] * vec[j];
+    const sc = dot / scale;
+    if (sc > bestScore) { secondScore = bestScore; bestScore = sc; bestItem = it; }
+    else if (sc > secondScore) { secondScore = sc; }
+  }
+  const confident = bestItem && (bestScore >= 0.85 || (bestScore >= 0.83 && (bestScore - secondScore) >= 0.025));
+  if (!confident || isRejectedAnswer_(rawText, bestItem.a)) return null;
+  return {
+    reply: bestItem.a,
+    newMemory: null,
+    widget: bestItem.t === 'tl' ? { type: 'quick_options', options: [{ label: 'افتح الحصة في Hugby6.1 Teacher', prompt: '__OPEN_TEACHER_MODE__' }] } : null
+  };
+}
+
+/* =========================================================
+   تحميل والبحث الضبابي في الموسوعة (KB Shards)
+   ========================================================= */
+async function loadKbManifestAndWarm_() {
+  const cachedMan = await idbGet_('kb_manifest');
+  if (cachedMan && Array.isArray(cachedMan.domains)) {
+    kbManifest = cachedMan;
+    for (const d of cachedMan.domains) {
+      const sh = await idbGet_(d.file);
+      if (sh && Array.isArray(sh.items)) kbMemoryShards[d.file] = sh;
+    }
+  }
+  fetch(KB_MANIFEST_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(async data => {
+      if (!data || !Array.isArray(data.domains)) return;
+      kbManifest = data;
+      await idbSet_('kb_manifest', data);
+      for (const d of data.domains) {
+        const cur = kbMemoryShards[d.file] || (await idbGet_(d.file));
+        if (cur && cur.version === data.version && Array.isArray(cur.items)) { kbMemoryShards[d.file] = cur; continue; }
+        fetch(GITHUB_CDN_BASE + d.file + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+          .then(res => res.ok ? res.json() : null)
+          .then(async shData => { if (shData && Array.isArray(shData.items)) { kbMemoryShards[d.file] = shData; await idbSet_(d.file, shData); } })
+          .catch(() => {});
+      }
+    }).catch(() => {});
+}
+
+function searchShardedKnowledge_(rawText) {
+  const files = Object.keys(kbMemoryShards);
+  if (!files.length) return null;
+  const norm = normalizeFuzzy_(normalizeDialectForLocal_(rawText));
+  const qWords = norm.split(/\s+/).filter(w => w.length >= 2 && !STOP_WORDS_LOCAL_.has(w));
+  if (!norm) return null;
+
+  const candidates = [];
+  for (let f = 0; f < files.length; f++) {
+    const sh = kbMemoryShards[files[f]];
+    if (!sh || !Array.isArray(sh.items)) continue;
+    for (let i = 0; i < sh.items.length; i++) {
+      const it = sh.items[i];
+      if (!it || !Array.isArray(it.k) || !it.a) continue;
+      let itemBest = 0, matchedLabel = it.k[0] || '';
+      for (let j = 0; j < it.k.length; j++) {
+        const kw = normalizeFuzzy_(it.k[j]);
+        if (!kw) continue;
+        let sc = 0;
+        if (norm === kw) sc = 100;
+        else if (kw.length >= 4 && norm.includes(kw)) sc = 88;
+        else if (norm.length >= 4 && kw.includes(norm)) sc = 82;
+        else {
+          const kwWords = kw.split(/\s+/).filter(w => w.length >= 2 && !STOP_WORDS_LOCAL_.has(w));
+          if (qWords.length && kwWords.length) {
+            let sum = 0;
+            for (const qw of qWords) {
+              let bestW = 0;
+              for (const kww of kwWords) {
+                const ws = fuzzyWordScore_(qw, kww);
+                if (ws > bestW) bestW = ws;
+              }
+              sum += bestW;
+            }
+            sc = Math.max(sc, (sum / Math.max(qWords.length, kwWords.length)) * 85);
+          }
+          sc = Math.max(sc, diceSimilarity_(norm, kw) * 80);
+        }
+        if (sc > itemBest) { itemBest = sc; matchedLabel = it.k[j]; }
+      }
+      if (itemBest >= 45) {
+        const cleanA = stripDomainPrefix_(it.a);
+        if (!isRejectedAnswer_(rawText, cleanA)) {
+          candidates.push({ score: itemBest, answer: cleanA, label: matchedLabel });
+        }
+      }
+    }
+  }
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => b.score - a.score);
+  const top = candidates[0];
+  if (top.score >= 66) return { reply: top.answer, newMemory: null, widget: null };
+
+  const suggestions = candidates.slice(0, 3).map(c => ({ label: c.label.slice(0, 45), prompt: c.label }));
+  return {
+    reply: 'لم أجد تطابقاً تاماً، هل تقصد أحد هذه المواضيع؟',
+    newMemory: null,
+    widget: { type: 'quick_options', options: suggestions }
+  };
+}
+
+/* =========================================================
+   نظام التحفيز (XP) وتقرير الولي الأسبوعي
+   ========================================================= */
+function getDeviceUid_() {
+  let u = localStorage.getItem(DEVICE_ID_KEY);
+  if (!u) { u = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11); try { localStorage.setItem(DEVICE_ID_KEY, u); } catch (e) {} }
+  return u;
+}
+function getTodayIso_() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function getGamifyData_() {
+  const def = { xp: 0, streak: 1, lastDate: getTodayIso_(), lessonsCompleted: [], weakTopics: {}, noRevealWins: 0, activeDays: [getTodayIso_()] };
+  try { const r = JSON.parse(localStorage.getItem(GAMIFY_KEY) || 'null'); return r ? Object.assign(def, r) : def; } catch (e) { return def; }
+}
+function saveGamifyData_(g) { try { localStorage.setItem(GAMIFY_KEY, JSON.stringify(g)); } catch (e) {} updateGamifyHeader_(g); }
+function touchDailyStreak_() {
+  const g = getGamifyData_(), today = getTodayIso_();
+  if (g.lastDate !== today) {
+    const diff = Math.round((new Date(today) - new Date(g.lastDate)) / 86400000);
+    g.streak = (diff === 1) ? (g.streak + 1) : 1;
+    g.lastDate = today;
+    if (!g.activeDays.includes(today)) g.activeDays.push(today);
+  }
+  saveGamifyData_(g);
+}
+function awardXp_(amount, reason) { const g = getGamifyData_(); g.xp += amount; saveGamifyData_(g); if (reason) showToast('+' + amount + ' ★ ' + reason); }
+function recordWeakness_(topicTitle) { if (!topicTitle) return; const g = getGamifyData_(); g.weakTopics[topicTitle] = (g.weakTopics[topicTitle] || 0) + 1; saveGamifyData_(g); }
+function recordLessonCompleted_(lessonTitle, withoutReveal) {
+  const g = getGamifyData_();
+  g.lessonsCompleted.unshift({ title: lessonTitle, date: getTodayIso_(), at: Date.now() });
+  g.lessonsCompleted = g.lessonsCompleted.slice(0, 40);
+  if (withoutReveal) g.noRevealWins = (g.noRevealWins || 0) + 1;
+  saveGamifyData_(g);
+}
+function updateGamifyHeader_(g) {
+  const data = g || getGamifyData_(), st = document.getElementById('streakDisplay'), xp = document.getElementById('xpDisplay');
+  if (st) st.textContent = '🔥 ' + data.streak;
+  if (xp) xp.textContent = '★ ' + data.xp;
+}
+
+function openParentReportModal() {
+  closeMobileSidebar();
+  const g = getGamifyData_(), body = document.getElementById('parentReportBody');
+  const weakEntries = Object.entries(g.weakTopics || {}).sort((a, b) => b[1] - a[1]), recentLessons = (g.lessonsCompleted || []).slice(0, 6);
+  const badges = [
+    { name: '★ مستكشف القواعد', unlocked: g.xp >= 30 },
+    { name: '🎓 تلميذ Hugby6.1', unlocked: recentLessons.length >= 1 },
+    { name: '🏆 بطل بدون كشف الحل', unlocked: (g.noRevealWins || 0) >= 2 },
+    { name: '🔥 مثابر الأسبوع', unlocked: g.streak >= 3 }
+  ];
+  let advice = 'بداية رائعة! شجع ابنك على إتمام درس واحد في وضع Hugby6.1 Teacher يومياً لمدة 10 دقائق.';
+  if (weakEntries.length) advice = 'يُنصح بمراجعة درس «' + weakEntries[0][0] + '» مرة أخرى غداً، ثم طباعة الفلاش كاردز الخاصة بالمقطع للمراجعة الهادئة.';
+  else if (recentLessons.length >= 2) advice = 'مستوى استيعاب ممتاز هذا الأسبوع! استمر على نفس الوتيرة واطلب منه حل التمارين بدون كشف الحل.';
+
+  const lessonsHtml = recentLessons.length ? '<ul>' + recentLessons.map(l => '<li><strong>' + escapeHtml(l.title) + '</strong> (' + l.date + ')</li>').join('') + '</ul>' : '<p>لم يكمل التلميذ حصة كاملة بعد.</p>';
+  const weakHtml = weakEntries.length ? '<ul>' + weakEntries.slice(0, 4).map(([k, v]) => '<li><strong>' + escapeHtml(k) + '</strong> (' + v + ' مرات تبسيط)</li>').join('') + '</ul>' : '<p>لا توجد نقاط ضعف مسجلة حتى الآن - أداء متوازن.</p>';
+
+  body.innerHTML =
+    '<div class="admin-metrics-grid">' +
+      '<div class="metric-card"><div class="metric-val">★ ' + g.xp + '</div><div class="metric-lbl">مجموع النقاط</div></div>' +
+      '<div class="metric-card"><div class="metric-val">' + g.streak + ' يوم</div><div class="metric-lbl">سلسلة المراجعة</div></div>' +
+      '<div class="metric-card"><div class="metric-val">' + g.lessonsCompleted.length + '</div><div class="metric-lbl">دروس متقنة</div></div>' +
+      '<div class="metric-card"><div class="metric-val">' + (g.noRevealWins || 0) + '</div><div class="metric-lbl">حلول بدون مساعدة</div></div>' +
+    '</div>' +
+    '<div class="report-box"><h4>شارات التحفيز</h4><div class="badges-row">' + badges.map(b => '<span class="badge-chip' + (b.unlocked ? ' unlocked' : '') + '">' + b.name + '</span>').join('') + '</div></div>' +
+    '<div class="report-box"><h4>ماذا راجع الابن مؤخراً؟</h4>' + lessonsHtml + '</div>' +
+    '<div class="report-box"><h4>نقاط تحتاج لتقوية</h4>' + weakHtml + '</div>' +
+    '<div class="report-box"><h4>نصيحة Hugby للولي</h4><p>' + escapeHtml(advice) + '</p></div>' +
+    '<div class="report-actions"><button type="button" class="report-btn wa" onclick="shareParentReportWhatsApp()">إرسال عبر واتساب</button><button type="button" class="report-btn" onclick="printParentReportPdf()">طباعة / حفظ PDF</button></div>';
+  document.getElementById('parentReportBackdrop').classList.add('open');
+  lucide.createIcons();
+}
+function closeParentReportModal() { document.getElementById('parentReportBackdrop').classList.remove('open'); }
+function shareParentReportWhatsApp() {
+  const g = getGamifyData_();
+  const weak = Object.entries(g.weakTopics || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join('، ') || 'لا توجد نقاط ضعف';
+  const done = (g.lessonsCompleted || []).slice(0, 4).map(x => x.title).join('، ') || 'قيد البدء';
+  const txt = 'تقرير Hugby الأسبوعي للولي\nالنقاط: ' + g.xp + '\nسلسلة المراجعة: ' + g.streak + ' يوم\nالدروس المتقنة: ' + done + '\nنقاط تحتاج مراجعة: ' + weak + '\n- عبر منصة Hugby6.1 Teacher المجانية';
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+function printParentReportPdf() {
+  const g = getGamifyData_(), weak = Object.entries(g.weakTopics || {}).sort((a, b) => b[1] - a[1]), done = (g.lessonsCompleted || []).slice(0, 8), area = document.getElementById('mmPrintArea');
+  area.innerHTML = '<div dir="rtl" style="font-family:Cairo,sans-serif;padding:12px;"><h2>تقرير الولي الأسبوعي - Hugby6.1 Teacher</h2><p style="font-size:13px;color:#444;margin-bottom:16px;">التاريخ: ' + getTodayIso_() + ' • النقاط: ' + g.xp + ' • سلسلة الأيام: ' + g.streak + '</p><div style="border:1.5px solid #000;border-radius:14px;padding:12px;margin-bottom:12px;"><h3>الدروس المتقنة</h3>' + (done.length ? '<ul>' + done.map(l => '<li>' + escapeHtml(l.title) + ' (' + l.date + ')</li>').join('') + '</ul>' : '<p>لا يوجد بعد.</p>') + '</div><div style="border:1.5px solid #000;border-radius:14px;padding:12px;"><h3>نقاط المراجعة</h3>' + (weak.length ? '<ul>' + weak.map(([k, v]) => '<li>' + escapeHtml(k) + ' (' + v + ' مرات)</li>').join('') + '</ul>' : '<p>لا توجد نقاط ضعف مسجلة.</p>') + '</div></div>';
+  closeParentReportModal();
+  document.body.classList.add('printing-mm');
+  setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-mm'), 300); }, 120);
+}
+
+/* =========================================================
+   وضع المعلم التفاعلي Hugby6.1 Teacher
+   ========================================================= */
+function loadTeacherManifest_(cb) {
+  let fromCache = false;
+  try { const c = JSON.parse(localStorage.getItem(MANIFEST_CACHE_KEY) || 'null'); if (c && Array.isArray(c.stages)) { teacherManifest = c; fromCache = true; if (cb) cb(); } } catch (e) {}
+  fetch(TEACHER_MANIFEST_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('FAIL'); return r.json(); })
+    .then(data => {
+      teacherManifest = data;
+      try { localStorage.setItem(MANIFEST_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+      if (appMode === 'teacher' && !teacherState.active) renderTeacherNavigator_();
+      else if (!fromCache && cb) cb();
+    }).catch(() => { if (!fromCache && cb) cb(); });
+}
+
+function loadSubjectShard_(subjectObj, cb) {
+  if (!subjectObj || !subjectObj.file) return;
+  const cacheKey = SHARD_CACHE_PREFIX + subjectObj.file;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch (e) {}
+  if (cached && teacherManifest && cached.version === teacherManifest.version) { teacherNav.shardData = cached; teacherNav.loading = false; if (cb) cb(); return; }
+  if (cached && Array.isArray(cached.sequences)) { teacherNav.shardData = cached; teacherNav.loading = false; if (cb) cb(); }
+  else { teacherNav.loading = true; renderTeacherNavigator_(); }
+  fetch(GITHUB_CDN_BASE + subjectObj.file + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('FAIL'); return r.json(); })
+    .then(data => {
+      teacherNav.shardData = data; teacherNav.loading = false;
+      try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (e) {}
+      if (cb) cb();
+    }).catch(() => {
+      teacherNav.loading = false;
+      if (!teacherNav.shardData) showToast('تعذر تحميل ملف المادة');
+      renderTeacherNavigator_();
+    });
+}
+
+function saveTeacherPref_(st, yr) { try { localStorage.setItem(TEACHER_PREF_KEY, JSON.stringify({ stage: st, year: yr })); } catch (e) {} }
+function getTeacherPref_() { try { return JSON.parse(localStorage.getItem(TEACHER_PREF_KEY) || 'null'); } catch (e) { return null; } }
+function getStageIcon_(n) { return { 'التحضيري': '🧸', 'الابتدائي': '🎒', 'المتوسط': '📘', 'الثانوي': '🎓', 'الجامعي': '🏛️', 'البرمجة والذكاء الاصطناعي': '💻' }[n] || '📚'; }
+function appendEmptyState_(parent, text) { const d = document.createElement('div'); d.className = 'history-empty'; d.style.padding = '18px'; d.textContent = text; parent.appendChild(d); }
+
+function renderTeacherNavigator_() {
+  if (appMode !== 'teacher' || teacherState.active) return;
+  const area = document.getElementById('chatArea');
+  area.querySelectorAll('.msg-row, .tnav-card').forEach(el => el.remove());
+  const card = document.createElement('div'); card.className = 'tnav-card';
+
+  if (!teacherManifest || !Array.isArray(teacherManifest.stages)) {
+    card.innerHTML = '<div class="tnav-head"><div class="tnav-title-wrap"><i data-lucide="graduation-cap" style="width:19px;height:19px"></i><span>Hugby6.1 Teacher</span></div></div><div class="tnav-sub">جاري تحميل فهرس الأطوار والمواد...</div>';
+    area.appendChild(card); lucide.createIcons(); return;
+  }
+
+  const stObj = teacherNav.stage ? teacherManifest.stages.find(s => s.name === teacherNav.stage) : null;
+  const yrObj = (stObj && teacherNav.year) ? stObj.years.find(y => y.name === teacherNav.year) : null;
+  const subObj = (yrObj && teacherNav.subject) ? yrObj.subjects.find(s => s.name === teacherNav.subject) : null;
+
+  const head = document.createElement('div'); head.className = 'tnav-head';
+  head.innerHTML = '<div class="tnav-title-wrap"><i data-lucide="graduation-cap" style="width:19px;height:19px"></i><span>Hugby6.1 Teacher</span></div>';
+  if (teacherNav.stage) {
+    const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'tnav-back-btn';
+    backBtn.innerHTML = '<i data-lucide="arrow-right" style="width:14px;height:14px"></i> رجوع';
+    backBtn.onclick = () => {
+      if (teacherNav.seq) teacherNav.seq = null;
+      else if (teacherNav.subject) { teacherNav.subject = null; teacherNav.shardData = null; }
+      else if (teacherNav.year) teacherNav.year = null;
+      else { teacherNav.stage = null; updateSidebarStageActive_(null); }
+      renderTeacherNavigator_();
+    };
+    head.appendChild(backBtn);
+  }
+  card.appendChild(head);
+
+  if (teacherNav.stage) {
+    const crumbs = document.createElement('div'); crumbs.className = 'tnav-crumbs';
+    const addC = (lbl, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tnav-crumb'; b.textContent = lbl; b.onclick = fn; crumbs.appendChild(b); };
+    addC('الأطوار', () => { teacherNav = { stage: null, year: null, subject: null, seq: null, shardData: null, loading: false }; updateSidebarStageActive_(null); renderTeacherNavigator_(); });
+    if (teacherNav.stage) { crumbs.append(' › '); addC(teacherNav.stage, () => { teacherNav.year = null; teacherNav.subject = null; teacherNav.seq = null; teacherNav.shardData = null; renderTeacherNavigator_(); }); }
+    if (teacherNav.year) { crumbs.append(' › '); addC(teacherNav.year, () => { teacherNav.subject = null; teacherNav.seq = null; teacherNav.shardData = null; renderTeacherNavigator_(); }); }
+    if (teacherNav.subject) { crumbs.append(' › '); addC(teacherNav.subject, () => { teacherNav.seq = null; renderTeacherNavigator_(); }); }
+    if (teacherNav.seq) { crumbs.append(' › '); addC(teacherNav.seq, () => {}); }
+    card.appendChild(crumbs);
+  }
+
+  if (!stObj) {
+    const sub = document.createElement('div'); sub.className = 'tnav-sub';
+    sub.textContent = 'اختر الطور الدراسي:';
+    card.appendChild(sub);
+    const pref = getTeacherPref_();
+    if (pref && pref.stage && pref.year) {
+      const pSt = teacherManifest.stages.find(s => s.name === pref.stage), pYr = pSt && pSt.years.find(y => y.name === pref.year);
+      if (pYr) {
+        const qBtn = document.createElement('button'); qBtn.type = 'button'; qBtn.className = 'tnav-quick-resume';
+        qBtn.innerHTML = '<span>العودة السريعة: ' + escapeHtml(pref.stage) + ' • ' + escapeHtml(pref.year) + '</span><span>فتح ←</span>';
+        qBtn.onclick = () => { teacherNav.stage = pref.stage; teacherNav.year = pref.year; updateSidebarStageActive_(pref.stage); renderTeacherNavigator_(); };
+        card.appendChild(qBtn);
+      }
+    }
+    const grid = document.createElement('div'); grid.className = 'tnav-grid';
+    teacherManifest.stages.forEach(st => {
+      const cnt = (st.years || []).reduce((a, y) => a + (y.subjects || []).reduce((b, s) => b + (s.lessonCount || 0), 0), 0);
+      const tile = document.createElement('button'); tile.type = 'button';
+      tile.className = 'tnav-tile' + (cnt === 0 ? ' empty-tile' : '');
+      tile.innerHTML = '<div class="tnav-tile-top"><span>' + getStageIcon_(st.name) + ' ' + escapeHtml(st.name) + '</span><span class="tnav-pill' + (cnt > 0 ? ' accent' : '') + '">' + (cnt > 0 ? (cnt + ' درس') : 'قريباً') + '</span></div><div class="tnav-tile-meta">' + (st.years.length ? (st.years.length + ' مستويات') : 'جاهز للإضافة') + '</div>';
+      tile.onclick = () => { teacherNav.stage = st.name; updateSidebarStageActive_(st.name); renderTeacherNavigator_(); };
+      grid.appendChild(tile);
+    });
+    card.appendChild(grid);
+  } else if (!yrObj) {
+    const sub = document.createElement('div'); sub.className = 'tnav-sub';
+    sub.textContent = 'اختر السنة أو المستوى داخل طور «' + stObj.name + '»:';
+    card.appendChild(sub);
+    if (!stObj.years || !stObj.years.length) appendEmptyState_(card, 'لا توجد دروس مضافة لهذا الطور بعد.');
+    else {
+      const grid = document.createElement('div'); grid.className = 'tnav-grid';
+      stObj.years.forEach(yr => {
+        const cnt = (yr.subjects || []).reduce((a, s) => a + (s.lessonCount || 0), 0);
+        const tile = document.createElement('button'); tile.type = 'button';
+        tile.className = 'tnav-tile' + (cnt === 0 ? ' empty-tile' : '');
+        tile.innerHTML = '<div class="tnav-tile-top"><span>' + escapeHtml(yr.name) + '</span><span class="tnav-pill' + (cnt > 0 ? ' accent' : '') + '">' + (cnt > 0 ? (cnt + ' درس') : 'فارغ') + '</span></div><div class="tnav-tile-meta">' + (yr.subjects.length ? (yr.subjects.length + ' مواد') : 'لم تُضف مواد') + '</div>';
+        tile.onclick = () => { teacherNav.year = yr.name; saveTeacherPref_(stObj.name, yr.name); renderTeacherNavigator_(); };
+        grid.appendChild(tile);
+      });
+      card.appendChild(grid);
+    }
+  } else if (!subObj) {
+    const sub = document.createElement('div'); sub.className = 'tnav-sub';
+    sub.textContent = 'اختر المادة الدراسية لـ ' + yrObj.name + ':';
+    card.appendChild(sub);
+    if (!yrObj.subjects || !yrObj.subjects.length) appendEmptyState_(card, 'لا توجد مواد مضافة لهذه السنة بعد.');
+    else {
+      const grid = document.createElement('div'); grid.className = 'tnav-grid';
+      yrObj.subjects.forEach(sb => {
+        const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'tnav-tile';
+        tile.innerHTML = '<div class="tnav-tile-top"><span>' + escapeHtml(sb.name) + '</span><span class="tnav-pill accent">' + sb.lessonCount + ' درس</span></div><div class="tnav-tile-meta">' + (sb.sequences ? sb.sequences.length : 0) + ' مقاطع / محاور</div>';
+        tile.onclick = () => { teacherNav.subject = sb.name; teacherNav.seq = null; teacherNav.shardData = null; loadSubjectShard_(sb, () => renderTeacherNavigator_()); };
+        grid.appendChild(tile);
+      });
+      card.appendChild(grid);
+    }
+  } else if (!teacherNav.seq) {
+    const sub = document.createElement('div'); sub.className = 'tnav-sub';
+    sub.textContent = teacherNav.loading ? 'جاري تحميل دروس المادة...' : ('اختر المقطع / المحور في مادة «' + subObj.name + '»:');
+    card.appendChild(sub);
+    if (!teacherNav.loading) {
+      const seqs = (teacherNav.shardData && Array.isArray(teacherNav.shardData.sequences)) ? teacherNav.shardData.sequences : (subObj.sequences || []);
+      const grid = document.createElement('div'); grid.className = 'tnav-grid list-mode';
+      seqs.forEach(sq => {
+        const cnt = Array.isArray(sq.lessons) ? sq.lessons.length : (sq.lessonCount || 0);
+        const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'tnav-tile';
+        tile.innerHTML = '<div class="tnav-tile-top"><span>' + escapeHtml(sq.name) + '</span><span class="tnav-pill accent">' + cnt + ' درس</span></div>';
+        tile.onclick = () => { teacherNav.seq = sq.name; renderTeacherNavigator_(); };
+        grid.appendChild(tile);
+      });
+      card.appendChild(grid);
+    }
+  } else {
+    const sub = document.createElement('div'); sub.className = 'tnav-sub';
+    sub.textContent = 'اختر عنوان الدرس لتبدأ الحصة التفاعلية:';
+    card.appendChild(sub);
+    const seqObj = teacherNav.shardData && (teacherNav.shardData.sequences || []).find(s => s.name === teacherNav.seq);
+    const lessons = seqObj && Array.isArray(seqObj.lessons) ? seqObj.lessons : [];
+    if (!lessons.length) appendEmptyState_(card, 'لا توجد دروس داخل هذا المقطع بعد.');
+    else {
+      const grid = document.createElement('div'); grid.className = 'tnav-grid list-mode';
+      lessons.forEach(l => {
+        const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'tnav-tile';
+        tile.innerHTML = '<div class="tnav-tile-top"><span>' + escapeHtml(l.titleAr) + '</span><span class="tnav-pill accent">' + escapeHtml(l.method || 'PPU') + '</span></div>' + (l.titleEn ? ('<div class="tnav-tile-meta en" style="text-align:right;">' + escapeHtml(l.titleEn) + '</div>') : '');
+        tile.onclick = () => { area.querySelectorAll('.tnav-card').forEach(el => el.remove()); startTeacherLesson_(l); };
+        grid.appendChild(tile);
+      });
+      card.appendChild(grid);
+    }
+  }
+  area.appendChild(card); lucide.createIcons();
+}
+
+function setAppMode(mode, openNav = false) {
+  const nextMode = mode === 'teacher' ? 'teacher' : 'assistant', wasSameMode = (appMode === nextMode);
+  appMode = nextMode;
+  document.getElementById('tabAssistant').classList.toggle('active', appMode === 'assistant');
+  document.getElementById('tabTeacher').classList.toggle('active', appMode === 'teacher');
+  document.getElementById('composerBox').classList.toggle('teacher-focus', appMode === 'teacher');
+  closeMobileSidebar();
+  const area = document.getElementById('chatArea'), hero = document.getElementById('welcomeHero');
+
+  if (appMode === 'assistant') {
+    if (wasSameMode) return;
+    exitTeacherLesson(true);
+    document.getElementById('chatInput').placeholder = 'اكتب سؤالك الدراسي في أي مادة أو طور...';
+    setStatus('Ready', false, 'idle');
+    area.querySelectorAll('.msg-row, .tnav-card').forEach(el => el.remove());
+    const activeS = currentSessionId ? getSessionById(currentSessionId) : null;
+    if (activeS && Array.isArray(activeS.messages) && activeS.messages.length) {
+      if (hero) hero.style.display = 'none';
+      syncDirectionFromLatestMessages_(activeS.messages);
+      activeS.messages.forEach(m => appendMessage(m.text, m.sender, m.widget || null, true, m.promptRef || ''));
+      lucide.createIcons(); area.scrollTop = area.scrollHeight;
+    } else { if (hero) hero.style.display = 'flex'; applyStreamDirection_('ar'); }
+    return;
+  }
+
+  document.getElementById('chatInput').placeholder = 'اختر درسك من القائمة أو اكتب إجابتك هنا أثناء الحصة...';
+  setStatus('Teacher 6.1', false, 'idle');
+  document.getElementById('statusDot').classList.add('teacher');
+  if (hero) hero.style.display = 'none';
+  if (!teacherState.active) {
+    if (wasSameMode && !openNav && area.querySelector('.tnav-card')) return;
+    applyStreamDirection_('ar');
+    if (teacherManifest) renderTeacherNavigator_();
+    else { renderTeacherNavigator_(); loadTeacherManifest_(() => renderTeacherNavigator_()); }
+  }
+}
+
+function updateTeacherProgressUI_() {
+  const bar = document.getElementById('teacherProgressBar');
+  if (!teacherState.active || !teacherState.lesson || appMode !== 'teacher') { bar.classList.remove('visible'); return; }
+  const names = { 1: 'التهيئة (Warm-up)', 2: 'الشرح المبسط (Presentation)', 3: 'التطبيق الموجه (Practice)', 4: 'التحدي النهائي (Use)' };
+  document.getElementById('tpStageText').textContent = teacherState.lesson.titleAr + ' • المرحلة ' + teacherState.stage + '/4: ' + (names[teacherState.stage] || '');
+  document.getElementById('tpFill').style.width = Math.min(100, teacherState.stage * 25) + '%';
+  bar.classList.add('visible');
+}
+
+function exitTeacherLesson(silent = false) {
+  teacherState = { active: false, lesson: null, stage: 0, explainLevel: 0, practiceTries: 0, useTries: 0, usedReveal: false };
+  updateTeacherProgressUI_();
+  if (!silent && appMode === 'teacher') renderTeacherNavigator_();
+}
+
+function startTeacherLesson_(lesson) {
+  teacherState = { active: true, lesson, stage: 1, explainLevel: 0, practiceTries: 0, useTries: 0, usedReveal: false };
+  updateTeacherProgressUI_();
+  const meta = (lesson.year && lesson.subject) ? (' • ' + lesson.year + ' (' + lesson.subject + ')') : '';
+  appendMessage('**Hugby6.1 Teacher (' + (lesson.method || 'PPU') + ')**' + meta + '\nالدرس: **' + lesson.titleAr + '**\n\n' + lesson.warmup, 'bot', {
+    type: 'quick_options',
+    options: [
+      { label: 'فهمت، لنبدأ الشرح', prompt: '__T_UNDERSTOOD__', variant: 'ok' },
+      { label: 'لم أفهم الفكرة، بسّطها لي', prompt: '__T_CONFUSED__', variant: 'help' }
+    ]
+  }, false, '', true);
+}
+
+function isUnderstoodText_(t) { return /^(__T_UNDERSTOOD__|فهمت|واضح|نعم|ايه|اي|نكمل|كمل|موافق|جاهز|هيا|ok|yes|got it|ready)/i.test(normalizeDialectForLocal_(t)); }
+function isConfusedText_(t) { return /^(__T_CONFUSED__|لم افهم|ما فهمتش|مفهمتش|عاود|عاودلي|صعيبه|صعبة|بسط|مثال اخر|لم استوعب|no|help)/i.test(normalizeDialectForLocal_(t)); }
+function matchesValidAnswer_(uIn, pat) {
+  if (!pat || pat.trim() === '*') return String(uIn || '').trim().length >= 2;
+  const u = normalizeArBasic_(String(uIn || '').toLowerCase()).replace(/[.!؟?,]/g, '').replace(/\s+/g, ' ').trim();
+  return String(pat).split('|').map(x => normalizeArBasic_(x.toLowerCase()).replace(/[.!؟?,]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).some(ans => u === ans || (ans.length >= 3 && u.includes(ans)));
+}
+
+function handleTeacherTurn_(rawText) {
+  const cmd = String(rawText || '').trim();
+  if (cmd === '__TEACHER_CATALOG__') { exitTeacherLesson(false); return; }
+  if (!teacherState.active) { showToast('اختر الطور والسنة والمادة من البطاقة لبدء الدرس'); renderTeacherNavigator_(); return; }
+  const L = teacherState.lesson;
+
+  if (teacherState.stage === 1) {
+    if (isConfusedText_(cmd)) {
+      recordWeakness_(L.titleAr);
+      appendMessage('لا بأس! سنتعلم **' + L.titleAr + '** خطوة بخطوة وبأمثلة سهلة. اضغط «فهمت، لنبدأ الشرح» عندما تكون مستعداً.', 'bot', {
+        type: 'quick_options', options: [{ label: 'فهمت، لنبدأ الشرح', prompt: '__T_UNDERSTOOD__', variant: 'ok' }]
+      }, false, '', true);
+      return;
+    }
+    teacherState.stage = 2; teacherState.explainLevel = 0; updateTeacherProgressUI_();
+    appendMessage(L.explainL1, 'bot', {
+      type: 'quick_options',
+      options: [
+        { label: 'فهمت، انتقل للتطبيق', prompt: '__T_UNDERSTOOD__', variant: 'ok' },
+        { label: 'لم أفهم، بسّط لي أكثر', prompt: '__T_CONFUSED__', variant: 'help' }
+      ]
+    }, false, '', true);
+    return;
+  }
+
+  if (teacherState.stage === 2) {
+    if (isConfusedText_(cmd)) {
+      recordWeakness_(L.titleAr); teacherState.explainLevel++;
+      if (teacherState.explainLevel === 1) {
+        appendMessage((L.explainL2 || 'دعني أعيدها بأبسط طريقة...') + '\n\nهل صارت أوضح الآن؟', 'bot', {
+          type: 'quick_options',
+          options: [
+            { label: 'الآن فهمت', prompt: '__T_UNDERSTOOD__', variant: 'ok' },
+            { label: 'أعطني أمثلة إضافية', prompt: '__T_CONFUSED__', variant: 'help' }
+          ]
+        }, false, '', true);
+        return;
+      }
+      if (teacherState.explainLevel === 2) {
+        appendMessage((L.explainL3 || 'إليك أمثلة تطبيقية:') + '\n\nهل أصبحت واضحة الآن؟', 'bot', {
+          type: 'quick_options',
+          options: [
+            { label: 'فهمت تماماً، لنطبق', prompt: '__T_UNDERSTOOD__', variant: 'ok' },
+            { label: 'أعد الشرح المبسط', prompt: '__T_CONFUSED__', variant: 'help' }
+          ]
+        }, false, '', true);
+        return;
+      }
+      appendMessage('أنت شجاع لأنك تسأل حتى تفهم! تذكر هذه الخلاصة القصيرة فقط:\n\n' + (L.explainL2 || L.explainL1), 'bot', {
+        type: 'quick_options', options: [{ label: 'فهمت، لنجرب التطبيق', prompt: '__T_UNDERSTOOD__', variant: 'ok' }]
+      }, false, '', true);
+      return;
+    }
+    if (isUnderstoodText_(cmd)) {
+      awardXp_(10, 'إتقان الشرح');
+      teacherState.stage = 3; teacherState.practiceTries = 0; updateTeacherProgressUI_();
+      appendMessage(L.practiceQ, 'bot', { type: 'quick_options', options: [{ label: 'أحتاج تلميحاً', prompt: '__T_HINT__', variant: 'help' }] }, false, '', true);
+      return;
+    }
+    appendMessage('هل فهمت الشرح السابق أم تحب أن أبسطه لك أكثر؟', 'bot', {
+      type: 'quick_options',
+      options: [
+        { label: 'فهمت، لنطبق', prompt: '__T_UNDERSTOOD__', variant: 'ok' },
+        { label: 'لم أفهم، بسّط أكثر', prompt: '__T_CONFUSED__', variant: 'help' }
+      ]
+    }, false, '', true);
+    return;
+  }
+
+  if (teacherState.stage === 3) {
+    if (cmd === '__T_HINT__') { appendMessage(L.practiceHint || 'تلميح: راجع القاعدة في الأعلى.', 'bot', null, false, '', true); return; }
+    if (cmd === '__T_REVEAL__') {
+      teacherState.usedReveal = true;
+      appendMessage('الإجابة الصحيحة هي: **' + String(L.practiceAns || '').split('|')[0] + '**\nوالآن ننتقل إلى التحدي النهائي:\n\n' + L.useQ, 'bot', null, false, '', true);
+      teacherState.stage = 4; updateTeacherProgressUI_(); return;
+    }
+    if (matchesValidAnswer_(cmd, L.practiceAns)) {
+      awardXp_(teacherState.practiceTries === 0 ? 25 : 15, 'إجابة صحيحة!');
+      teacherState.stage = 4; updateTeacherProgressUI_();
+      appendMessage('**ممتاز! إجابة صحيحة.**\nبقي التحدي النهائي:\n\n' + L.useQ, 'bot', null, false, '', true);
+      return;
+    }
+    teacherState.practiceTries++; recordWeakness_(L.titleAr);
+    if (teacherState.practiceTries === 1) appendMessage('قريب جداً! حاول مرة أخرى.\n' + (L.practiceHint || ''), 'bot', null, false, '', true);
+    else appendMessage('يمكنك المحاولة مجدداً أو الضغط لكشف الحل وتعلمه:', 'bot', {
+      type: 'quick_options', options: [{ label: 'اكشف الحل لأتعلم', prompt: '__T_REVEAL__', variant: 'help' }]
+    }, false, '', true);
+    return;
+  }
+
+  if (teacherState.stage === 4) {
+    if (cmd === '__T_REVEAL_USE__' || matchesValidAnswer_(cmd, L.useAns)) {
+      const clean = !teacherState.usedReveal && cmd !== '__T_REVEAL_USE__', bonus = clean ? 40 : 20, doneTitle = L.titleAr;
+      awardXp_(bonus, 'إتمام الحصة');
+      recordLessonCompleted_(doneTitle, clean);
+      teacherState = { active: false, lesson: null, stage: 0, explainLevel: 0, practiceTries: 0, useTries: 0, usedReveal: false };
+      updateTeacherProgressUI_();
+      appendMessage('**أحسنت يا بطل! أتممت درس «' + doneTitle + '» بنجاح (+' + bonus + ' ★).**', 'bot', {
+        type: 'quick_options',
+        options: [
+          { label: 'اختيار درس آخر', prompt: '__TEACHER_CATALOG__' },
+          { label: 'عرض تقرير الولي', prompt: '__OPEN_PARENT_REPORT__' }
+        ]
+      }, false, '', true);
+      return;
+    }
+    teacherState.useTries++; recordWeakness_(L.titleAr);
+    appendMessage('أوشكت على الوصول! فكّر في القاعدة واكتب إجابتك مجدداً.', 'bot',
+      teacherState.useTries >= 2 ? { type: 'quick_options', options: [{ label: 'اعرض الإجابة وأنهِ الدرس', prompt: '__T_REVEAL_USE__', variant: 'help' }] } : null,
+      false, '', true);
+  }
+}
+/* =========================================================
+   تحميل قاعدة البيانات الأساسية من GitHub CDN
+   ========================================================= */
+function applyCdnData_(data) {
+  if (!data) return;
+  hugbyCdnDb = data;
+  if (data.config) {
+    botConfig = data.config;
+    if (botConfig.APP_DISPLAY_NAME) document.getElementById('appTitle').textContent = botConfig.APP_DISPLAY_NAME;
+    updateHugbyAvatar('idle');
+  }
+  if (Array.isArray(data.globalLearned)) mergeGlobalLearned_(data.globalLearned);
+}
+
+function loadHugbyFromGitHub_() {
+  let cachedOk = false;
+  try { const c = JSON.parse(localStorage.getItem(CDN_CACHE_KEY) || 'null'); if (c && c.config) { applyCdnData_(c); cachedOk = true; } } catch (e) {}
+  fetch(GITHUB_DB_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('FAIL'); return r.json(); })
+    .then(data => {
+      applyCdnData_(data);
+      try { localStorage.setItem(CDN_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+      if (!welcomePlayedOnce) playHugbyWelcome_(false);
+    }).catch(() => {
+      if (!cachedOk && hasGas_()) {
+        google.script.run.withSuccessHandler(data => { applyCdnData_(data); if (!welcomePlayedOnce) playHugbyWelcome_(false); }).getHugbyData();
+      }
+    });
+}
+
+function stopWelcomeAudio_() { if (welcomeAudioEl) { try { welcomeAudioEl.pause(); welcomeAudioEl.currentTime = 0; } catch (e) {} } }
+function playHugbyWelcome_(gesture = false) {
+  if (isMuted) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopWelcomeAudio_();
+  const url = (botConfig.WELCOME_AUDIO_URL || '').trim();
+  if (url) {
+    try {
+      if (!welcomeAudioEl || welcomeAudioEl.src !== url) {
+        welcomeAudioEl = new Audio(url); welcomeAudioEl.preload = 'auto';
+        welcomeAudioEl.onplay = () => setStatus('Speaking...', true, 'speaking');
+        welcomeAudioEl.onended = () => setStatus(appMode === 'teacher' ? 'Teacher 6.1' : 'Ready', false, 'idle');
+        welcomeAudioEl.onerror = () => { setStatus('Ready', false, 'idle'); if (gesture) hugbySpeak(DEFAULT_WELCOME_TEXT); };
+      }
+      const p = welcomeAudioEl.play();
+      if (p !== undefined) p.then(() => { welcomePlayedOnce = true; }).catch(() => {
+        if (!gesture) document.addEventListener('pointerdown', () => { if (!welcomePlayedOnce && !isMuted) { welcomePlayedOnce = true; playHugbyWelcome_(true); } }, { once: true });
+      });
+      return;
+    } catch (e) {}
+  }
+  if (gesture) { welcomePlayedOnce = true; hugbySpeak(DEFAULT_WELCOME_TEXT); }
+}
+
+/* =========================================================
+   لوحة المشرف السرية (5 نقرات على شعار Hugby)
+   ========================================================= */
+function getLearningMetrics_() {
+  try {
+    const m = JSON.parse(localStorage.getItem(METRICS_KEY) || '{}');
+    return { totalQuestions: m.totalQuestions || 0, learnedHits: m.learnedHits || 0, positiveRatings: m.positiveRatings || 0, negativeRatings: m.negativeRatings || 0, preventedMistakes: m.preventedMistakes || 0 };
+  } catch (e) { return { totalQuestions: 0, learnedHits: 0, positiveRatings: 0, negativeRatings: 0, preventedMistakes: 0 }; }
+}
+function bumpMetric_(f, d = 1) { const m = getLearningMetrics_(); m[f] = (m[f] || 0) + d; try { localStorage.setItem(METRICS_KEY, JSON.stringify(m)); } catch (e) {} }
+function handleSecretAdminTap() { secretTapCount++; clearTimeout(secretTapTimer); if (secretTapCount >= 5) { secretTapCount = 0; openAdminPinModal(); return; } secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600); }
+function openAdminPinModal() { const i = document.getElementById('adminPinInput'); if (i) i.value = ''; document.getElementById('adminPinBackdrop').classList.add('open'); lucide.createIcons(); setTimeout(() => { if (i) i.focus(); }, 100); }
+function closeAdminPinModal() { document.getElementById('adminPinBackdrop').classList.remove('open'); }
+function verifyAdminPin() {
+  const val = (document.getElementById('adminPinInput').value || '').trim(); if (!val) return;
+  if (!hasGas_()) { showToast('لوحة المشرف تعمل داخل نسخة Google Apps Script فقط'); return; }
+  showToast('جاري التحقق...');
+  google.script.run.withSuccessHandler(res => {
+    if (res && res.ok && res.token) { adminSessionToken = res.token; closeAdminPinModal(); openAdminMetricsModal(); }
+    else showToast((res && res.msg) || 'الرمز غير صحيح');
+  }).withFailureHandler(() => showToast('خطأ في الاتصال')).adminVerifyPin(val, getDeviceUid_());
+}
+function openAdminMetricsModal() {
+  const body = document.getElementById('adminMetricsBody'); body.innerHTML = '<div class="history-empty">جاري التحميل...</div>';
+  document.getElementById('adminMetricsBackdrop').classList.add('open'); lucide.createIcons();
+  if (!hasGas_()) return;
+  google.script.run.withSuccessHandler(res => { if (!res || !res.ok) { closeAdminMetricsModal(); return; } renderAdminMetricsDashboard(res); }).adminGetGlobalLearned(adminSessionToken);
+}
+function closeAdminMetricsModal() { document.getElementById('adminMetricsBackdrop').classList.remove('open'); }
+function renderAdminMetricsDashboard(serverData) {
+  const body = document.getElementById('adminMetricsBody'), m = getLearningMetrics_(), s = (serverData && serverData.stats) || { approvedCount: 0, pendingCount: 0, rejectedCount: 0 }, items = (serverData && serverData.items) || [];
+  const sat = (m.positiveRatings + m.negativeRatings) ? Math.round((m.positiveRatings / (m.positiveRatings + m.negativeRatings)) * 100) : 0;
+  const kbCnt = kbManifest ? (kbManifest.totalItems || 0) : 0, tCnt = teacherManifest ? (teacherManifest.totalLessons || 0) : 0;
+  const rowsHtml = items.length ? items.map(it => '<div class="history-item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px;"><div class="history-item-title">' + escapeHtml(it.question) + '</div><div class="history-item-meta"><span>' + it.status + '</span><span>•</span><span>★ ' + it.avgStars + '</span></div><div style="display:flex;gap:6px;">' + (it.status !== 'APPROVED' ? '<button type="button" class="history-pill-btn" onclick="moderateGlobalItem(\'' + it.entryKey + '\',\'APPROVE\')">اعتماد</button>' : '') + '<button type="button" class="history-del-btn" onclick="moderateGlobalItem(\'' + it.entryKey + '\',\'DELETE\')">حذف</button></div></div>').join('') : '<div class="history-empty">DB_Learned فارغة.</div>';
+  body.innerHTML = '<button type="button" class="new-chat-btn" style="justify-content:center;margin-bottom:8px;" onclick="triggerGitHubPublish(this)">تحديث GitHub CDN الآن</button><div style="text-align:center;font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">الموسوعة: ' + kbCnt + ' • دروس المعلم: ' + tCnt + '</div><div class="admin-metrics-grid"><div class="metric-card"><div class="metric-val">' + s.approvedCount + '</div><div class="metric-lbl">معتمد</div></div><div class="metric-card"><div class="metric-val">' + s.pendingCount + '</div><div class="metric-lbl">قيد الانتظار</div></div><div class="metric-card"><div class="metric-val">' + s.rejectedCount + '</div><div class="metric-lbl">محظور</div></div><div class="metric-card"><div class="metric-val">' + sat + '%</div><div class="metric-lbl">الرضا</div></div></div>' + rowsHtml;
+}
+function triggerGitHubPublish(btn) {
+  if (!hasGas_()) return;
+  btn.disabled = true; btn.textContent = 'جاري الرفع...';
+  google.script.run.withSuccessHandler(res => {
+    btn.disabled = false; btn.textContent = 'تحديث GitHub CDN الآن';
+    showToast(res && res.ok ? 'تم النشر بنجاح' : 'تعذر النشر');
+    loadHugbyFromGitHub_(); loadTeacherManifest_(); loadKbManifestAndWarm_();
+  }).adminPublishToGitHub(adminSessionToken);
+}
+function moderateGlobalItem(k, a) { if (hasGas_()) google.script.run.withSuccessHandler(() => openAdminMetricsModal()).adminModerateLearned(adminSessionToken, k, a); }
+function resetAdminLearningData(btn) {
+  if (!btn.classList.contains('confirm')) { btn.classList.add('confirm'); btn.textContent = 'تأكيد؟'; setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = 'تصفير'; }, 3000); return; }
+  localStorage.removeItem(METRICS_KEY); localStorage.removeItem(LEARNED_QA_KEY); localStorage.removeItem(REJECTED_QA_KEY);
+  if (hasGas_()) google.script.run.withSuccessHandler(() => openAdminMetricsModal()).adminModerateLearned(adminSessionToken, '', 'RESET_ALL');
+}
+
+/* =========================================================
+   محرك القواعد والتمارين والفلاش كاردز (مع الدعم الضبابي)
+   ========================================================= */
+const SYNONYM_MAP_LOCAL_ = {
+  'ساعه': ['time', 'past', "o'clock"], 'وقت': ['time', 'past'],
+  'مضارع بسيط': ['present simple', 'affirmative', 'negative'],
+  'مضارع مستمر': ['present continuous', 'progressive'],
+  'ماضي': ['past simple', 'was', 'were', 'regular', 'irregular'],
+  'نطق': ['pronunciation', 'final s', 'final ed', 'diphthongs', 'stress'],
+  'نبر': ['stress', 'syllable'], 'تنغيم': ['intonation'],
+  'تكرار': ['frequency', 'how often'], 'جمع': ['plurals'],
+  'نكره': ['articles', 'a / an'], 'تفضيل': ['prefer', 'but', 'too'],
+  'روابط': ['sequencers', 'first'], 'مواقع': ['prepositions', 'directions'],
+  'عادات': ['habits', 'preferences']
+};
+const STOP_WORDS_LOCAL_ = new Set(['في','من','على','الى','عن','مع','هذا','هذه','كيف','ماذا','ما','اسم','هو','هي','لي','اريد','اشرح','شرح','درس','قاعده','قاعدة','تمرين','حل','ترجم','ترجمه','هاغبي','صفحه','صفحة','خريطه','خريطة','خرائط','ذهنيه','ذهنية','mindmap','mind','map','the','and','for','with','page']);
+
+function normalizeArBasic_(t) { return String(t || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u065F]/g, ''); }
+function detectSeqLocal_(q) {
+  if (/(seq1|sequence 1|المقطع الاول|مقطع اول|مقطع 1|المقطع 1)/.test(q)) return 'SEQ1';
+  if (/(seq2|sequence 2|المقطع الثاني|مقطع ثاني|مقطع 2|المقطع 2)/.test(q)) return 'SEQ2';
+  if (/(seq3|sequence 3|المقطع الثالث|مقطع ثالث|مقطع 3|المقطع 3)/.test(q)) return 'SEQ3';
+  return null;
+}
+function getSeqArLocal_(s) { return { SEQ1: 'المقطع الأول (العادات والتفضيلات)', SEQ2: 'المقطع الثاني (الحياة المدرسية)', SEQ3: 'المقطع الثالث (العطل والرحلات)' }[s] || s; }
+function pageMatchLocal_(p, n) { const s = String(p || '').trim(); if (!s) return false; const m = s.match(/(\d+)\s*[-–]\s*(\d+)/); return m ? (n >= parseInt(m[1], 10) && n <= parseInt(m[2], 10)) : (parseInt(s, 10) === n); }
+
+function hasWordMatchLocal_(blob, term) {
+  if (!term) return false;
+  const cleanTerm = normalizeFuzzy_(term), cleanBlob = normalizeFuzzy_(blob);
+  if (cleanTerm.includes(' ') && cleanBlob.includes(cleanTerm)) return true;
+  const words = cleanBlob.split(/\s+/).filter(Boolean);
+  return words.some(w => fuzzyWordScore_(w, cleanTerm) >= 0.72);
+}
+
+function findBestGrammarLocal_(rules, q) {
+  const extra = [], normQ = normalizeFuzzy_(q);
+  Object.keys(SYNONYM_MAP_LOCAL_).forEach(k => {
+    const nk = normalizeFuzzy_(k);
+    if (normQ.includes(nk) || diceSimilarity_(normQ, nk) >= 0.75) SYNONYM_MAP_LOCAL_[k].forEach(t => extra.push(t));
+  });
+  const tokens = normQ.split(/\s+/).filter(w => w.length >= 2 && !STOP_WORDS_LOCAL_.has(w));
+  const allT = Array.from(new Set([...tokens, ...extra])), scored = [];
+  rules.forEach(r => {
+    const sB = r.searchBlob || normalizeFuzzy_(r.id + ' ' + r.seq + ' ' + r.titleEn + ' ' + r.titleAr + ' ' + r.formulaEn + ' ' + r.explainAr);
+    const tB = r.titleBlob || normalizeFuzzy_(r.id + ' ' + r.titleEn + ' ' + r.titleAr);
+    let sc = 0;
+    allT.forEach(t => {
+      if (hasWordMatchLocal_(sB, t)) { sc += /^[a-z0-9-]+$/i.test(t) ? 4 : 3; if (hasWordMatchLocal_(tB, t)) sc += 3; }
+    });
+    if (sc >= 4) scored.push({ score: sc, rule: r });
+  });
+  scored.sort((a, b) => b.score - a.score);
+  return scored.length ? scored[0].rule : null;
+}
+
+function buildRuleMindMapLocal_(r) {
+  const b = [];
+  if (r.formulaEn) b.push({ title: 'التركيب والقاعدة (Formula)', badge: '1', items: r.formulaEn.split(/\n|\|/).map(s => s.trim()).filter(Boolean).map(s => ({ label: s, sub: '', isEn: true, speak: s })) });
+  if (r.explainAr) b.push({ title: 'الشرح المبسط', badge: '1', items: r.explainAr.split(/\n|(?<=\.)\s+/).map(s => s.trim()).filter(Boolean).map(s => ({ label: s, sub: '', isEn: false, speak: '' })) });
+  if (r.examplesEn) b.push({ title: 'أمثلة تطبيقية (Examples)', badge: '1', items: r.examplesEn.split(/\n|\|/).map(s => s.trim()).filter(Boolean).map(s => ({ label: s, sub: '', isEn: true, speak: s.replace(/->/g, '') })) });
+  return { reply: 'خريطة ذهنية لقاعدة: ' + r.titleAr, newMemory: null, widget: { type: 'mindmap', rootTitle: r.titleAr, rootSub: r.titleEn + ' • Page ' + r.page, branches: b } };
+}
+
+function buildSeqMindMapLocal_(seqId, rules, cards) {
+  const sr = rules.filter(r => r.seq === seqId), sc = cards.filter(c => c.seq === seqId), b = [];
+  if (sr.length) b.push({ title: 'قواعد المقطع (Grammar)', badge: String(sr.length), items: sr.map(r => ({ label: r.titleEn, sub: r.titleAr + ' (ص ' + r.page + ')', isEn: true, speak: r.titleEn })) });
+  const cm = {}; sc.forEach(c => { const k = c.category || 'Vocabulary'; if (!cm[k]) cm[k] = []; cm[k].push({ label: c.wordEn, sub: c.wordAr, isEn: true, speak: c.wordEn }); });
+  Object.keys(cm).forEach(k => b.push({ title: 'مفردات: ' + k, badge: String(cm[k].length), items: cm[k] }));
+  return b.length ? { reply: 'الخريطة الذهنية لـ ' + getSeqArLocal_(seqId) + ':', newMemory: null, widget: { type: 'mindmap', rootTitle: getSeqArLocal_(seqId), rootSub: seqId + ' • ' + sr.length + ' قواعد', branches: b } } : { reply: 'لا توجد بيانات لـ ' + seqId, newMemory: null, widget: null };
+}
+
+function formatGrammarCardLocal_(r) {
+  const l = ['**' + r.titleAr + '** (Page ' + r.page + ')', r.titleEn];
+  if (r.formulaEn) l.push('', 'Rule / Formula:', r.formulaEn);
+  if (r.explainAr) l.push('', 'الشرح المبسط:\n' + r.explainAr);
+  if (r.examplesEn) l.push('', 'Examples:', r.examplesEn);
+  return { reply: l.join('\n'), newMemory: null, widget: { type: 'quick_options', options: [{ label: 'اعرضها كخريطة ذهنية', prompt: 'خريطة ذهنية ' + r.id }] } };
+}
+
+function tryCdnCurriculumAnswer_(rawQuery, memoryList) {
+  if (!hugbyCdnDb || !Array.isArray(hugbyCdnDb.grammar)) return null;
+  const qRaw = normalizeArBasic_(String(rawQuery || '').toLowerCase().trim()), q = normalizeDialectForLocal_(rawQuery);
+  const pm = q.match(/(?:صفحه|صفحة|ص|page|p)\s*\.?\s*(\d{1,2})/i), tm = q.match(/(?:تمرين|التمرين|نشاط|task|t)\s*\.?\s*(\d{1,2})/i);
+  let reqP = pm ? parseInt(pm[1], 10) : null, reqT = tm ? parseInt(tm[1], 10) : null;
+  const reqSeq = detectSeqLocal_(q);
+
+  if (/^(سلام|السلام عليكم|مرحبا|اهلا|هاي|hi|hello|hey)[\s!؟?]*$/i.test(qRaw)) {
+    return {
+      reply: 'أهلاً بك! أنا Hugby. اختر طورك الدراسي للبدء:',
+      newMemory: null,
+      widget: { type: 'quick_options', options: [
+        { label: 'الطور الابتدائي', prompt: '__STAGE_PRIMARY__' },
+        { label: 'الطور المتوسط', prompt: '__STAGE_MIDDLE__' },
+        { label: 'الطور الثانوي', prompt: '__STAGE_HIGH__' }
+      ] }
+    };
+  }
+
+  const isCmd = /(شرح قاعده|شرح درس|القواعد|قواعد|خريطه ذهنيه|خريطة ذهنية|فلاش كاردز|فلاش|ترجمه تمرين|ترجمة تمرين|حل تمرين|grammar|mindmap|flashcards)/i.test(qRaw);
+  if (reqP === null && reqT === null && !reqSeq && !isCmd && Array.isArray(hugbyCdnDb.persona)) {
+    const cleanP = normalizeFuzzy_(q);
+    let bestS = 0, bestI = null;
+    hugbyCdnDb.persona.forEach(p => {
+      let sc = 0;
+      (p.triggers || []).forEach(tr => {
+        const nTr = normalizeFuzzy_(tr);
+        if (!nTr) return;
+        if (cleanP === nTr) sc = Math.max(sc, 100);
+        else if (nTr.length >= 3 && cleanP.includes(nTr)) sc = Math.max(sc, 82);
+        else { const dice = diceSimilarity_(cleanP, nTr) * 90; if (dice >= 72) sc = Math.max(sc, dice); }
+      });
+      if (sc > bestS) { bestS = sc; bestI = p; }
+    });
+    if (bestI && bestS >= 72) return { reply: bestI.replies[Math.floor(Math.random() * bestI.replies.length)], newMemory: null, widget: null };
+  }
+
+  let mode = 'GRAMMAR';
+  if (/(خريطه ذهنيه|خريطة ذهنية|خرائط ذهنيه|خرائط ذهنية|mindmap|mind map)/.test(q)) mode = 'MINDMAP';
+  else if (/(فلاش|بطاقات|فلاش كاردز|flashcard)/.test(q)) mode = 'FLASHCARDS';
+  else if (/(ترجم|ترجمه|ترجمة|translate)/.test(q) && (reqP !== null || reqT !== null || /تمرين/.test(q))) mode = 'TRANSLATE_TASK';
+  else if ((/(حل|تصحيح|solve)/.test(q) && (reqP !== null || reqT !== null || /تمرين/.test(q))) || (reqT !== null && reqP !== null)) mode = 'SOLVE_TASK';
+
+  let newMem = reqP !== null ? (reqT !== null ? ('CTX:P' + reqP + '_T' + reqT) : ('CTX:P' + reqP)) : null;
+  if (reqP === null && (mode === 'TRANSLATE_TASK' || mode === 'SOLVE_TASK') && Array.isArray(memoryList)) {
+    for (let i = 0; i < memoryList.length; i++) {
+      const m = String(memoryList[i] || '').match(/^CTX:P(\d{1,2})(?:_T(\d{1,2}))?$/);
+      if (m) { reqP = parseInt(m[1], 10); if (reqT === null && m[2]) reqT = parseInt(m[2], 10); break; }
+    }
+  }
+
+  const rules = hugbyCdnDb.grammar || [], tasks = hugbyCdnDb.tasks || [], cards = hugbyCdnDb.flashcards || [];
+
+  if (mode === 'MINDMAP') {
+    if (/^(خريطه ذهنيه|خريطة ذهنية|خريطه|خريطة|mindmap)[\s!؟?]*$/i.test(q)) {
+      return { reply: 'اختر مقطعاً للخريطة الذهنية:', newMemory: null, widget: { type: 'quick_options', options: [{ label: 'المقطع 1', prompt: 'خريطة ذهنية المقطع الأول' }, { label: 'المقطع 2', prompt: 'خريطة ذهنية المقطع الثاني' }, { label: 'المقطع 3', prompt: 'خريطة ذهنية المقطع الثالث' }] } };
+    }
+    const idM = q.match(/\b(g[1-3]_\d{2})\b/i);
+    if (idM) { const f = rules.find(r => r.id.toLowerCase() === idM[1].toLowerCase()); if (f) { awardXp_(5); return buildRuleMindMapLocal_(f); } }
+    if (reqSeq && reqP === null) { awardXp_(5); return buildSeqMindMapLocal_(reqSeq, rules, cards); }
+    const mRule = findBestGrammarLocal_(rules, q);
+    if (mRule) { awardXp_(5); return buildRuleMindMapLocal_(mRule); }
+    return { reply: 'اختر مقطعاً لعرض خريطته الذهنية:', newMemory: null, widget: { type: 'quick_options', options: [{ label: 'المقطع 1', prompt: 'خريطة ذهنية المقطع الأول' }, { label: 'المقطع 2', prompt: 'خريطة ذهنية المقطع الثاني' }, { label: 'المقطع 3', prompt: 'خريطة ذهنية المقطع الثالث' }] } };
+  }
+
+  if (mode === 'FLASHCARDS') {
+    if (!reqSeq) return { reply: 'اختر المقطع لعرض الفلاش كاردز:', newMemory: null, widget: { type: 'quick_options', options: [{ label: 'المقطع 1', prompt: 'فلاش كاردز المقطع الأول' }, { label: 'المقطع 2', prompt: 'فلاش كاردز المقطع الثاني' }, { label: 'المقطع 3', prompt: 'فلاش كاردز المقطع الثالث' }] } };
+    const sc = cards.filter(c => c.seq === reqSeq);
+    return sc.length ? (awardXp_(5), { reply: 'فلاش كاردز ' + getSeqArLocal_(reqSeq) + ' (' + sc.length + ' كلمة):', newMemory: null, widget: { type: 'flashcards', title: getSeqArLocal_(reqSeq), cards: sc } }) : { reply: 'لا توجد بطاقات بعد.', newMemory: null, widget: null };
+  }
+
+  if (mode === 'TRANSLATE_TASK' || mode === 'SOLVE_TASK') {
+    const isTr = mode === 'TRANSLATE_TASK';
+    if (reqP === null) return { reply: isTr ? 'اكتب رقم التمرين والصفحة للترجمة.' : 'اكتب رقم التمرين والصفحة للحل العلمي.', newMemory: null, widget: null };
+    const pt = tasks.filter(t => parseInt(t.page, 10) === reqP);
+    if (!pt.length) return { reply: 'لا توجد تمارين مسجلة للصفحة ' + reqP + '.', newMemory: newMem, widget: null };
+    const target = reqT !== null ? pt.find(t => parseInt(t.taskNum, 10) === reqT) : (pt.length === 1 ? pt[0] : null);
+    if (!target) return { reply: 'اختر التمرين في الصفحة ' + reqP + ':', newMemory: newMem, widget: { type: 'quick_options', options: pt.map(t => ({ label: 'تمرين ' + t.taskNum, prompt: (isTr ? 'ترجمة تمرين ' : 'حل تمرين ') + t.taskNum + ' صفحة ' + t.page })) } };
+    if (isTr) {
+      const o = ['ترجمة تمرين ' + target.taskNum + ' ص ' + target.page];
+      if (target.instAr) o.push(target.instAr);
+      if (target.itemsAr) o.push('', target.itemsAr);
+      return { reply: o.join('\n'), newMemory: 'CTX:P' + target.page + '_T' + target.taskNum, widget: { type: 'quick_options', options: [{ label: 'عرض الحل العلمي', prompt: 'حل تمرين ' + target.taskNum + ' صفحة ' + target.page }] } };
+    }
+    const o = ['Task ' + target.taskNum + ' - Page ' + target.page];
+    if (target.solutionsEn) o.push(target.solutionsEn);
+    if (target.whyAr) o.push('', 'التفسير:\n' + target.whyAr);
+    if (target.altExamplesEn) o.push('', 'Examples:', target.altExamplesEn);
+    return { reply: o.join('\n'), newMemory: 'CTX:P' + target.page + '_T' + target.taskNum, widget: (target.checkQ && target.checkAns) ? { type: 'check', question: target.checkQ, answer: target.checkAns } : null };
+  }
+
+  if (/^(شرح قاعده|شرح درس|القواعد|قواعد|grammar)[\s!؟?]*$/i.test(q)) {
+    return { reply: 'اختر المقطع:', newMemory: null, widget: { type: 'quick_options', options: [{ label: 'SEQ1', prompt: 'قواعد المقطع الأول' }, { label: 'SEQ2', prompt: 'قواعد المقطع الثاني' }, { label: 'SEQ3', prompt: 'قواعد المقطع الثالث' }] } };
+  }
+  if (reqSeq && reqP === null && /(قواعد|شرح قواعد)\s*(المقطع|مقطع|seq)\s*(1|2|3|الاول|الثاني|الثالث)/i.test(q)) {
+    const sr = rules.filter(r => r.seq === reqSeq);
+    return sr.length ? { reply: 'قواعد ' + getSeqArLocal_(reqSeq) + ':', newMemory: null, widget: { type: 'quick_options', options: sr.map(r => ({ label: r.titleAr + ' (ص ' + r.page + ')', prompt: 'قاعدة ' + r.id })) } } : { reply: 'لا توجد قواعد.', newMemory: null, widget: null };
+  }
+  const idM = q.match(/\b(g[1-3]_\d{2})\b/i);
+  if (idM) { const f = rules.find(r => r.id.toLowerCase() === idM[1].toLowerCase()); if (f) { awardXp_(5); return formatGrammarCardLocal_(f); } }
+  if (reqP !== null) {
+    const hits = rules.filter(r => pageMatchLocal_(r.page, reqP));
+    if (hits.length === 1) return formatGrammarCardLocal_(hits[0]);
+    if (hits.length > 1) return { reply: 'اختر القاعدة:', newMemory: null, widget: { type: 'quick_options', options: hits.map(r => ({ label: r.titleAr, prompt: 'قاعدة ' + r.id })) } };
+  }
+  const mRule = findBestGrammarLocal_(rules, q);
+  if (mRule) { awardXp_(5); return formatGrammarCardLocal_(mRule); }
+
+  return { isFallback: true };
+}
+
+/* =========================================================
+   اتجاه النص، التعلم الذاتي، وقاعدة المعرفة المحلية
+   ========================================================= */
+function detectMessageLang_(t) {
+  const s = String(t || ''), ar = (s.match(/[\u0600-\u06FF]/g) || []).length, en = (s.match(/[A-Za-z]/g) || []).length;
+  return (!en && !ar) ? null : (en > ar ? 'en' : 'ar');
+}
+function applyStreamDirection_(l) {
+  const a = document.getElementById('chatArea'), i = document.getElementById('chatInput');
+  if (!a || !i) return;
+  a.classList.toggle('stream-ltr', l === 'en'); a.classList.toggle('stream-rtl', l !== 'en');
+  a.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl'); i.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+}
+function syncDirectionFromLatestMessages_(msgs) {
+  if (!Array.isArray(msgs)) { applyStreamDirection_('ar'); return; }
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    if (msgs[i] && msgs[i].sender === 'user') { const d = detectMessageLang_(msgs[i].text); if (d) { applyStreamDirection_(d); return; } }
+  }
+  applyStreamDirection_('ar');
+}
+
+function getRejectedQA_() { try { return JSON.parse(localStorage.getItem(REJECTED_QA_KEY) || '[]') || []; } catch (e) { return []; } }
+function recordRejectedAnswer_(q, a) {
+  const nq = normalizeDialectForLocal_(q), ac = stripDomainPrefix_(a); if (!nq || !ac) return;
+  const l = getRejectedQA_();
+  if (!l.some(x => x.normQ === nq && x.answer === ac)) { l.unshift({ normQ: nq, answer: ac, at: Date.now() }); try { localStorage.setItem(REJECTED_QA_KEY, JSON.stringify(l.slice(0, 200))); } catch (e) {} }
+}
+function removeRejectedAnswer_(q, a) {
+  const nq = normalizeDialectForLocal_(q), ac = stripDomainPrefix_(a);
+  try { localStorage.setItem(REJECTED_QA_KEY, JSON.stringify(getRejectedQA_().filter(x => !(x.normQ === nq && x.answer === ac)))); } catch (e) {}
+}
+function isRejectedAnswer_(q, a) { const nq = normalizeDialectForLocal_(q), ac = stripDomainPrefix_(a); return Boolean(nq && ac && getRejectedQA_().some(x => x.normQ === nq && x.answer === ac)); }
+function getLearnedQA_() { try { return JSON.parse(localStorage.getItem(LEARNED_QA_KEY) || '[]') || []; } catch (e) { return []; } }
+
+function mergeGlobalLearned_(gList) {
+  if (!Array.isArray(gList) || !gList.length) return;
+  let list = getLearnedQA_();
+  gList.forEach(g => {
+    const nq = normalizeDialectForLocal_(g.question || g.normQ), cleanAns = stripDomainPrefix_(g.answer);
+    if (!nq || !cleanAns || isRejectedAnswer_(g.question, cleanAns)) return;
+    const idx = list.findIndex(x => x.normQ === nq);
+    const e = { normQ: nq, question: String(g.question || '').trim(), answer: cleanAns, stars: parseFloat(g.stars) || 5, votes: parseInt(g.votes, 10) || 2, updatedAt: g.updatedAt || Date.now() };
+    if (idx >= 0) list[idx] = e; else list.unshift(e);
+  });
+  try { localStorage.setItem(LEARNED_QA_KEY, JSON.stringify(list.slice(0, 250))); } catch (e) {}
+}
+function upsertLearnedEntry_(q, a, s) {
+  const nq = normalizeDialectForLocal_(q), cleanAns = stripDomainPrefix_(a);
+  if (!nq || nq.length < 2 || !cleanAns) return;
+  let list = getLearnedQA_();
+  const idx = list.findIndex(x => x.normQ === nq), e = { normQ: nq, question: String(q).trim(), answer: cleanAns, stars: s, votes: 1, updatedAt: Date.now() };
+  if (idx >= 0) list[idx] = e; else list.unshift(e);
+  try { localStorage.setItem(LEARNED_QA_KEY, JSON.stringify(list.slice(0, 250))); } catch (e) {}
+}
+function updateLearnedQAFromFeedback_(q, a, s) {
+  const cleanAns = stripDomainPrefix_(a); if (!q || !cleanAns) return false;
+  if (hasGas_()) { try { google.script.run.submitLearnedFeedback({ question: q, answer: cleanAns, stars: s, deviceId: getDeviceUid_() }); } catch (e) {} }
+  if (s <= 3) { recordRejectedAnswer_(q, cleanAns); bumpMetric_('negativeRatings'); return false; }
+  removeRejectedAnswer_(q, cleanAns); upsertLearnedEntry_(q, cleanAns, s); bumpMetric_('positiveRatings'); return true;
+}
+function findLearnedAnswer_(raw) {
+  const nq = normalizeFuzzy_(normalizeDialectForLocal_(raw)); if (!nq) return null;
+  const list = getLearnedQA_();
+  const hit = list.find(x => x.stars >= 4 && !isRejectedAnswer_(raw, x.answer) && (normalizeFuzzy_(x.normQ) === nq || diceSimilarity_(normalizeFuzzy_(x.normQ), nq) >= 0.88));
+  return hit ? (bumpMetric_('learnedHits'), stripDomainPrefix_(hit.answer)) : null;
+}
+
+const COMPACT_COUNTRIES_KB = [
+  { n: ['الجزائر','دزاير','الدزاير','الجزاير','algeria'], loc: 'شمال قارة إفريقيا (المغرب العربي) وتطل على البحر الأبيض المتوسط', a: '2,381,741 كم²', c: 'الجزائر العاصمة', cur: 'الدينار الجزائري (DZD)', lang: 'العربية والأمازيغية', h: 'عبد المجيد تبون', p: 'أحمد بن بلة، هواري بومدين، الشاذلي بن جديد، محمد بوضياف، علي كافي، اليمين زروال، عبد العزيز بوتفليقة.' },
+  { n: ['تونس','tunisia'], loc: 'شمال قارة إفريقيا (المغرب العربي)', a: '163,610 كم²', c: 'تونس العاصمة', cur: 'الدينار التونسي', lang: 'العربية', h: 'قيس سعيد', p: 'الحبيب بورقيبة، زين العابدين بن علي، المنصف المرزوقي، الباجي قائد السبسي.' },
+  { n: ['المغرب','morocco'], loc: 'أقصى شمال غرب قارة إفريقيا', a: '446,550 كم²', c: 'الرباط', cur: 'الدرهم المغربي', lang: 'العربية والأمازيغية', h: 'الملك محمد السادس', p: 'الملك محمد الخامس، الملك الحسن الثاني.' },
+  { n: ['مصر','egypt'], loc: 'شمال شرق قارة إفريقيا', a: '1,002,450 كم²', c: 'القاهرة', cur: 'الجنيه المصري', lang: 'العربية', h: 'عبد الفتاح السيسي', p: 'محمد نجيب، جمال عبد الناصر، أنور السادات، حسني مبارك.' },
+  { n: ['فلسطين','palestine'], loc: 'غرب قارة آسيا (بلاد الشام)', a: '27,000 كم²', c: 'القدس', cur: 'الدينار الأردني والشيكل', lang: 'العربية', h: 'محمود عباس', p: 'ياسر عرفات.' },
+  { n: ['فرنسا','france'], loc: 'غرب قارة أوروبا', a: '551,695 كم²', c: 'باريس', cur: 'اليورو (EUR)', lang: 'الفرنسية', h: 'إيمانويل ماكرون', p: 'شارل ديغول، فرنسوا ميتران، جاك شيراك.' },
+  { n: ['بريطانيا','انجلترا','united kingdom','uk'], loc: 'شمال غرب قارة أوروبا', a: '243,610 كم²', c: 'لندن', cur: 'الجنيه الإسترليني (GBP)', lang: 'الإنجليزية', h: 'الملك تشارلز الثالث', p: 'الملكة إليزابيث الثانية.' },
+  { n: ['امريكا','أمريكا','الولايات المتحدة','usa','united states'], loc: 'قارة أمريكا الشمالية', a: '9,833,520 كم²', c: 'واشنطن العاصمة', cur: 'الدولار الأمريكي (USD)', lang: 'الإنجليزية', h: 'دونالد ترامب', p: 'جورج واشنطن، أبراهام لنكولن، باراك أوباما، جو بايدن.' }
+];
+const DEFAULT_LOCAL_KB = COMPACT_COUNTRIES_KB.map(d => {
+  const m = d.n[0];
+  return {
+    id: 'c_' + m, names: d.n,
+    fields: {
+      location: 'تقع **' + m + '** في **' + d.loc + '**.',
+      area: 'تبلغ مساحة **' + m + '** حوالي **' + d.a + '**.',
+      capital: 'عاصمة **' + m + '** هي **' + d.c + '**.',
+      currency: 'العملة الرسمية في **' + m + '** هي **' + d.cur + '**.',
+      language: 'اللغة الرسمية في **' + m + '** هي **' + d.lang + '**.',
+      president: 'الرئيس/الحاكم الحالي في **' + m + '**: **' + d.h + '**.\nالسابقون: ' + d.p
+    }
+  };
+});
+function initLocalKnowledgeStorage() { try { if (localStorage.getItem(LOCAL_KB_KEY + '_ver') !== LOCAL_KB_VER) { localStorage.setItem(LOCAL_KB_KEY, JSON.stringify(DEFAULT_LOCAL_KB)); localStorage.setItem(LOCAL_KB_KEY + '_ver', LOCAL_KB_VER); } } catch (e) {} }
+function getLocalKnowledgeList() { try { const p = JSON.parse(localStorage.getItem(LOCAL_KB_KEY) || 'null'); if (Array.isArray(p) && p.length) return p; } catch (e) {} return DEFAULT_LOCAL_KB; }
+
+function normalizeDialectForLocal_(t) {
+  let s = String(t || '').toLowerCase().trim();
+  [
+    [/[أإآ]/g, 'ا'], [/ة/g, 'ه'], [/ى/g, 'ي'], [/[\u064B-\u065F]/g, ''],
+    [/(^|\s)(شكون|منو|مين)(?=\s|[؟?]|$)/g, '$1من'],
+    [/(^|\s)(واش|وش|وشن|شنو|اشنو|وشنو|واشنو|ايه)(?=\s|[؟?]|$)/g, '$1ما'],
+    [/(^|\s)(قداه|قداش|شحال|بشحال|اشحال)(?=\s|[؟?]|$)/g, '$1كم'],
+    [/(^|\s)(وين|فين|فاين|ويين)(?=\s|[؟?]|$)/g, '$1اين'],
+    [/(^|\s)(علاش|علاه|لواه|ليش)(?=\s|[؟?]|$)/g, '$1لماذا'],
+    [/(^|\s)(كيفاش|كفاش|كيفاه)(?=\s|[؟?]|$)/g, '$1كيف'],
+    [/(^|\s)(دزاير|الدزاير|الجزاير)(?=\s|[؟?]|$)/g, '$1الجزائر'],
+    [/(^|\s)(تاع|نتاع|ديال|متاع|راه|راهو|راها|اعطيني|عطيني|قولي|خبرني)(?=\s|$)/g, '$1']
+  ].forEach(([rx, rep]) => { s = s.replace(rx, rep); });
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function isGibberishInput_(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return true;
+  if (/^(seq[1-3]|g[1-3]_\d{2}|p\d{1,2}|t\d{1,2}|ok|hi|no|yes|نعم|لا|تم)$/i.test(s)) return false;
+  const lettersOnly = s.replace(/[^\u0600-\u06FFa-zA-Z]/g, '');
+  if (lettersOnly.length < 2) return true;
+  if (/(.)\1{4,}/i.test(s)) return true;
+  const words = s.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.some(w => w.length > 32)) return true;
+  if (/(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|zxcv|xcvb|cvbn|vbnm|azerty|qsdf|jklm)/i.test(s)) return true;
+  if (/(ضصثق|صثقف|ثقفع|قفغع|فغعه|غعهخ|عهخح|شسيب|سيبل|يبلا|بلات|لاتن|اتنم|تنمك|ئءؤر)/.test(s)) return true;
+  return false;
+}
+
+function buildClarifyingScopePrompt_(raw) {
+  pendingClarificationPrompt = String(raw || '').trim();
+  if (pendingClarificationPrompt.length >= 3 && hasGas_()) {
+    try { google.script.run.logMissedQuestion({ question: pendingClarificationPrompt, deviceId: getDeviceUid_() }); } catch (e) {}
+  }
+  return {
+    reply: 'عذراً، لم أجد إجابة دقيقة لـ «' + pendingClarificationPrompt + '». يمكنك إعادة صياغة السؤال أو اختيار طورك الدراسي مباشرة:',
+    newMemory: null,
+    widget: { type: 'quick_options', options: [
+      { label: 'الطور الابتدائي', prompt: '__STAGE_PRIMARY__' },
+      { label: 'الطور المتوسط', prompt: '__STAGE_MIDDLE__' },
+      { label: 'الطور الثانوي', prompt: '__STAGE_HIGH__' }
+    ] }
+  };
+}
+
+function tryInstantLocalAnswer_(rawText) {
+  const learned = findLearnedAnswer_(rawText);
+  if (learned) return { reply: learned, newMemory: null, widget: null };
+
+  const norm = normalizeDialectForLocal_(rawText);
+  if (/^(شرح قاعده|شرح درس|القواعد|قواعد|خريطه ذهنيه|خريطة ذهنية|فلاش كاردز|فلاش|ترجمه تمرين|ترجمة تمرين|حل تمرين|grammar|mindmap|flashcards)/i.test(norm) || /(صفحه|صفحة|ص|page|p)\s*\.?\s*\d{1,2}/i.test(norm)) return null;
+
+  if (/(روبوت|روبو|بوت|ذكاء اصطناعي|هاغبي|عزوزي|فوزي|نصر الدين|من طورك|من صنعك|من صممك|من انت|ما اسمك|caprius)/.test(norm)) {
+    const rep = 'أنا **Hugby** (هاغبي)، مساعدك التعليمي الرقمي، روبوت مطوّر من قبل **Caprius** (عزوزي فوزي نصر الدين)!';
+    return isRejectedAnswer_(rawText, rep) ? null : { reply: rep, newMemory: null, widget: null };
+  }
+
+  const kbHit = searchShardedKnowledge_(rawText);
+  if (kbHit) return kbHit;
+
+  const kb = getLocalKnowledgeList(), tokens = normalizeFuzzy_(norm).split(/\s+/).filter(Boolean);
+  const matched = kb.find(item => item.names.some(n => {
+    const nn = normalizeFuzzy_(n);
+    return nn && (nn.includes(' ') ? normalizeFuzzy_(norm).includes(nn) : tokens.some(t => fuzzyWordScore_(t, nn) >= 0.78));
+  }));
+  if (!matched) return null;
+
+  const f = matched.fields, topic = matched.names[0];
+  let chosen = null;
+  if (/(اين|تقع|موقع|قاره|منطقه|where|continent|location)/.test(norm)) chosen = f.location;
+  else if (/(مساحه|مساحتها|كبرها|area)/.test(norm)) chosen = f.area;
+  else if (/(عاصمه|عاصمتها|capital)/.test(norm)) chosen = f.capital;
+  else if (/(عمله|عملتها|دينار|يورو|دولار|currency)/.test(norm)) chosen = f.currency;
+  else if (/(لغه|لغتها|يتكلمون|language)/.test(norm)) chosen = f.language;
+  else if (/(رئيس|رئيسها|حاكمها|ملكها|سابق|president)/.test(norm)) chosen = f.president;
+
+  if (chosen) {
+    if (isRejectedAnswer_(rawText, chosen)) { bumpMetric_('preventedMistakes'); return buildClarifyingScopePrompt_(rawText); }
+    return { reply: chosen, newMemory: 'TOPIC:' + topic, widget: null };
+  }
+  if (tokens.length >= 2 && hasGas_()) { try { google.script.run.logMissedQuestion({ question: rawText, deviceId: getDeviceUid_() }); } catch (e) {} }
+  const hasSpec = /(كم|متى|لماذا|كيف|سكان|تعداد|عدد|علم|نشيد|تاريخ|استقلال|حدود|مناخ)/.test(norm);
+  return {
+    reply: hasSpec ? ('لا أملك هذه المعلومة المحددة عن **' + topic + '** حالياً، لكن يمكنني إخبارك عن:') : ('بخصوص **' + topic + '**، ما المعلومة التي تريدها؟'),
+    newMemory: 'TOPIC:' + topic,
+    widget: { type: 'quick_options', options: [
+      { label: 'أين تقع ' + topic, prompt: 'أين تقع ' + topic },
+      { label: 'عاصمة ' + topic, prompt: 'عاصمة ' + topic },
+      { label: 'مساحة ' + topic, prompt: 'مساحة ' + topic },
+      { label: 'عملة ' + topic, prompt: 'عملة ' + topic },
+      { label: 'رئيس ' + topic, prompt: 'رئيس ' + topic }
+    ] }
+  };
+}
+
+/* =========================================================
+   إدارة الجلسات، الشريط الجانبي، وتأثيرات الواجهة
+   ========================================================= */
+function initSidebarScroll() {
+  const sb = document.getElementById('sidebar'); if (!sb) return;
+  let down = false, sy = 0, st = 0, mv = false;
+  sb.addEventListener('mousedown', e => { down = true; mv = false; sy = e.pageY - sb.offsetTop; st = sb.scrollTop; });
+  window.addEventListener('mouseup', () => { down = false; sb.classList.remove('dragging'); });
+  sb.addEventListener('mousemove', e => { if (!down) return; const w = (e.pageY - sb.offsetTop) - sy; if (Math.abs(w) > 6) { mv = true; sb.classList.add('dragging'); sb.scrollTop = st - w; } });
+  sb.addEventListener('click', e => { if (mv) { e.preventDefault(); e.stopPropagation(); mv = false; } }, true);
+}
+function loadSessions() { try { sessions = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]') || []; } catch (e) { sessions = []; } updateHistoryBadge(); }
+function saveSessions() { try { if (sessions.length > 35) sessions = sessions.slice(0, 35); localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions)); } catch (e) {} updateHistoryBadge(); }
+function updateHistoryBadge() { const b = document.getElementById('historyCountBadge'); if (b) b.textContent = String(sessions.length); }
+function getSessionById(id) { return sessions.find(s => s.id === id) || null; }
+function ensureActiveSession(t) {
+  if (currentSessionId) { const ex = getSessionById(currentSessionId); if (ex) return ex; }
+  const s = { id: 'chat_' + Date.now() + '_' + Math.floor(Math.random() * 1000), title: String(t || 'محادثة جديدة').trim().slice(0, 48), updatedAt: Date.now(), memory: [], messages: [] };
+  sessions.unshift(s); currentSessionId = s.id; saveSessions(); return s;
+}
+function bumpSessionToTop(s) { s.updatedAt = Date.now(); sessions = [s, ...sessions.filter(x => x.id !== s.id)]; saveSessions(); }
+
+function startNewChat() {
+  currentSessionId = null; lastUserPromptForBot = ''; pendingClarificationPrompt = '';
+  exitTeacherLesson(true);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopWelcomeAudio_();
+  document.getElementById('chatArea').querySelectorAll('.msg-row, .tnav-card').forEach(el => el.remove());
+  if (appMode === 'teacher') { setAppMode('assistant', false); }
+  const h = document.getElementById('welcomeHero'); if (h) h.style.display = 'flex';
+  applyStreamDirection_('ar'); setStatus('Ready', false, 'idle');
+  closeMobileSidebar(); closeHistoryModal();
+}
+
+function openSession(id) {
+  const s = getSessionById(id); if (!s) return;
+  setAppMode('assistant', false); currentSessionId = s.id; exitTeacherLesson(true);
+  const a = document.getElementById('chatArea'); a.querySelectorAll('.msg-row, .tnav-card').forEach(el => el.remove());
+  const h = document.getElementById('welcomeHero'); if (h) h.style.display = s.messages.length ? 'none' : 'flex';
+  syncDirectionFromLatestMessages_(s.messages);
+  s.messages.forEach(m => appendMessage(m.text, m.sender, m.widget || null, true, m.promptRef || ''));
+  lucide.createIcons(); a.scrollTop = a.scrollHeight; closeHistoryModal(); closeMobileSidebar();
+}
+function openHistoryModal() { closeMobileSidebar(); renderHistoryList(); document.getElementById('historyBackdrop').classList.add('open'); lucide.createIcons(); }
+function closeHistoryModal() { document.getElementById('historyBackdrop').classList.remove('open'); }
+function renderHistoryList() {
+  const l = document.getElementById('historyList'), c = document.getElementById('clearAllHistBtn');
+  if (c) c.style.display = sessions.length ? 'inline-flex' : 'none';
+  if (!sessions.length) { l.innerHTML = '<div class="history-empty">لا توجد محادثات بعد.</div>'; return; }
+  l.innerHTML = sessions.map(s => '<div class="history-item' + (s.id === currentSessionId ? ' active' : '') + '" onclick="openSession(\'' + s.id + '\')"><div class="history-item-info"><div class="history-item-title">' + escapeHtml(s.title) + '</div><div class="history-item-meta"><span>' + formatTimeShort(s.updatedAt) + '</span><span>•</span><span>' + (s.messages ? s.messages.length : 0) + ' رسائل</span></div></div><button type="button" class="history-del-btn" onclick="deleteSession(event,this,\'' + s.id + '\')">حذف</button></div>').join('');
+}
+function deleteSession(e, btn, id) {
+  e.stopPropagation();
+  if (!btn.classList.contains('confirm')) { btn.classList.add('confirm'); btn.textContent = 'تأكيد؟'; setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = 'حذف'; }, 3000); return; }
+  sessions = sessions.filter(s => s.id !== id); saveSessions();
+  if (currentSessionId === id) startNewChat();
+  renderHistoryList();
+}
+function clearAllHistory(btn) {
+  if (!btn.classList.contains('confirm')) { btn.classList.add('confirm'); btn.textContent = 'تأكيد؟'; setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = 'مسح الكل'; }, 3000); return; }
+  sessions = []; saveSessions(); startNewChat();
+}
+function formatTimeShort(ts) {
+  if (!ts) return '';
+  const d = new Date(ts), t = d.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? ('اليوم ' + t) : (d.getDate() + '/' + (d.getMonth() + 1) + ' ' + t);
+}
+
+function initTypewriter() {
+  const t = document.getElementById('typeTarget'), ph = ['مرحباً، أنا هاغبي مساعدك التعليمي الرقمي!', 'دروس الابتدائي والمتوسط والثانوي في مكان واحد!', 'روبوت مطوّر من قبل Caprius'];
+  let p = 0, c = 0, del = false;
+  (function tick() {
+    const cur = ph[p];
+    if (!del) { c++; t.textContent = cur.slice(0, c); if (c === cur.length) { del = true; setTimeout(tick, 2400); return; } setTimeout(tick, 44); }
+    else { c--; t.textContent = cur.slice(0, c); if (c === 0) { del = false; p = (p + 1) % ph.length; setTimeout(tick, 450); return; } setTimeout(tick, 22); }
+  })();
+}
+
+function updateHugbyAvatar(m = 'idle') {
+  const url = { idle: botConfig.AVATAR_IDLE, thinking: botConfig.AVATAR_THINKING || botConfig.AVATAR_IDLE, speaking: botConfig.AVATAR_SPEAKING || botConfig.AVATAR_IDLE, listening: botConfig.AVATAR_LISTENING || botConfig.AVATAR_IDLE }[m];
+  if (!url) return;
+  ['heroAvatar', 'miniAvatar'].forEach(id => { const el = document.getElementById(id); if (el) { el.classList.add('has-img'); el.innerHTML = '<img src="' + url + '" alt="Hugby">'; } });
+}
+
+function initDotMatrix() {
+  const cv = document.getElementById('dotCanvas'), st = document.getElementById('mainStage'), ctx = cv.getContext('2d'), desk = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let w = 0, h = 0, dots = [], ms = { x: -9999, y: -9999 }, raf = null;
+  function build() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), r = st.getBoundingClientRect();
+    const nw = Math.round(r.width || window.innerWidth), nh = Math.round(r.height || window.innerHeight);
+    if (!nw || !nh) return;
+    w = nw; h = nh;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    const cols = Math.ceil(w / 22), rows = Math.ceil(h / 22), ox = (w - (cols - 1) * 22) / 2, oy = (h - (rows - 1) * 22) / 2;
+    for (let rr = 0; rr < rows; rr++) {
+      const y = oy + rr * 22, a = Math.max(0.14, 0.28 - Math.abs((y / h) - 0.45) * 0.20);
+      for (let cc = 0; cc < cols; cc++) dots.push({ x: ox + cc * 22, y, ox: ox + cc * 22, oy: y, alpha: a });
+    }
+    if (raf) cancelAnimationFrame(raf);
+    draw();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+    for (let i = 0; i < dots.length; i++) {
+      const d = dots[i]; let rad = 1.15, al = d.alpha;
+      if (desk) {
+        const dx = d.ox - ms.x, dy = d.oy - ms.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          const f = (115 - dist) / 115, ang = Math.atan2(dy, dx);
+          d.x += (d.ox + Math.cos(ang) * f * 14 - d.x) * 0.22;
+          d.y += (d.oy + Math.sin(ang) * f * 14 - d.y) * 0.22;
+          rad = 1.15 + f * 1.9; al = Math.min(0.9, d.alpha + f * 0.65);
+        } else { d.x += (d.ox - d.x) * 0.14; d.y += (d.oy - d.y) * 0.14; }
+      }
+      ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2);
+      ctx.fillStyle = dk ? ('rgba(255,255,255,' + al + ')') : ('rgba(0,0,0,' + al + ')');
+      ctx.fill();
+    }
+    if (desk) raf = requestAnimationFrame(draw);
+  }
+  redrawStaticDots = () => { if (!desk) draw(); };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => build()).observe(st);
+  window.addEventListener('resize', build);
+  const sb = document.getElementById('sidebar'); if (sb) sb.addEventListener('transitionend', build);
+  if (desk) {
+    st.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; ms.x = (e.clientX - r.left) * (w / r.width); ms.y = (e.clientY - r.top) * (h / r.height); });
+    st.addEventListener('pointerleave', () => { ms.x = -9999; ms.y = -9999; });
+  }
+  build();
+}
+
+window.onload = () => {
+  initTheme(); initSidebarState(); initSidebarScroll(); initLocalKnowledgeStorage();
+  loadSessions(); touchDailyStreak_(); initDotMatrix(); initTypewriter();
+  lucide.createIcons();
+  const savedStage = localStorage.getItem(ACTIVE_STAGE_KEY);
+  if (savedStage) updateSidebarStageActive_(savedStage);
+  loadHugbyFromGitHub_(); loadTeacherManifest_(); loadKbManifestAndWarm_();
+  if (localStorage.getItem(SEMANTIC_PREF_KEY) === '1') initSemanticEngine_(true);
+};
+
+function initSidebarState() { if (window.innerWidth > 820 && localStorage.getItem('hugby_sidebar_collapsed') === '1') document.getElementById('sidebar').classList.add('collapsed'); }
+function handleSidebarToggle() {
+  if (window.innerWidth <= 820) closeMobileSidebar();
+  else { const c = document.getElementById('sidebar').classList.toggle('collapsed'); localStorage.setItem('hugby_sidebar_collapsed', c ? '1' : '0'); setTimeout(() => window.dispatchEvent(new Event('resize')), 360); }
+}
+function toggleMobileSidebar() { document.getElementById('appLayout').classList.toggle('mobile-menu-open'); }
+function closeMobileSidebar() { document.getElementById('appLayout').classList.remove('mobile-menu-open'); }
+function setStatus(t, a = false, m = 'idle') {
+  document.getElementById('statusText').textContent = t;
+  const d = document.getElementById('statusDot');
+  d.classList.toggle('active', a); d.classList.toggle('teacher', appMode === 'teacher');
+  updateHugbyAvatar(m);
+}
+
+function sendQuick(t, f = false) {
+  if (t === '__OPEN_PARENT_REPORT__') { openParentReportModal(); return; }
+  if (t === '__OPEN_TEACHER_MODE__') { setAppMode('teacher', true); return; }
+  if (t === '__STAGE_PRIMARY__') { selectStageFromSidebar('الابتدائي'); return; }
+  if (t === '__STAGE_MIDDLE__') { selectStageFromSidebar('المتوسط'); return; }
+  if (t === '__STAGE_HIGH__') { selectStageFromSidebar('الثانوي'); return; }
+  const i = document.getElementById('chatInput'); i.value = t;
+  if (f) i.focus(); else sendMessage();
+}
+
+function deliverBotReply_(s, tid, txt, rep, lid) {
+  const el = lid ? document.getElementById(lid) : null; if (el) el.remove();
+  const cleanReply = stripDomainPrefix_(rep.reply);
+  const ts = getSessionById(tid) || s;
+  if (ts) {
+    ts.messages.push({ sender: 'bot', text: cleanReply, widget: rep.widget || null, promptRef: txt });
+    if (rep.newMemory) ts.memory = [rep.newMemory, ...(ts.memory || []).filter(x => x !== rep.newMemory)].slice(0, 10);
+    bumpSessionToTop(ts);
+  }
+  if (currentSessionId === tid) { setStatus('Ready', false, 'idle'); appendMessage(cleanReply, 'bot', rep.widget || null, false, txt); }
+}
+
+function sendMessage() {
+  const inp = document.getElementById('chatInput'), text = inp.value.trim(); if (!text) return;
+  stopWelcomeAudio_();
+
+  if (appMode === 'teacher' || text.startsWith('__T_') || text === '__TEACHER_CATALOG__') {
+    if (appMode !== 'teacher') setAppMode('teacher', false);
+    const h = document.getElementById('welcomeHero'); if (h) h.style.display = 'none';
+    const dMap = { '__T_UNDERSTOOD__': 'فهمت', '__T_CONFUSED__': 'لم أفهم، بسّط لي أكثر', '__T_HINT__': 'أحتاج تلميحاً', '__T_REVEAL__': 'اكشف الحل لأتعلم', '__T_REVEAL_USE__': 'اعرض الإجابة' };
+    if (text !== '__TEACHER_CATALOG__') appendMessage(dMap[text] || text, 'user', null, false, text);
+    inp.value = ''; handleTeacherTurn_(text); return;
+  }
+
+  bumpMetric_('totalQuestions'); lastUserPromptForBot = text;
+  const dL = detectMessageLang_(text); if (dL) applyStreamDirection_(dL);
+  const h = document.getElementById('welcomeHero'); if (h) h.style.display = 'none';
+
+  const s = ensureActiveSession(text), tid = s.id, mem = Array.isArray(s.memory) ? [...s.memory] : [];
+  s.messages.push({ sender: 'user', text, widget: null, promptRef: text }); bumpSessionToTop(s);
+  appendMessage(text, 'user', null, false, text); inp.value = '';
+
+  if (isGibberishInput_(text)) { deliverBotReply_(s, tid, text, { reply: 'عذراً، لم أفهم رسالتك. جرب كتابة السؤال بوضوح أكثر.', newMemory: null, widget: null }, null); return; }
+
+  const loc = tryInstantLocalAnswer_(text);
+  if (loc) { deliverBotReply_(s, tid, text, loc, null); return; }
+
+  if (hugbyCdnDb) {
+    const cdn = tryCdnCurriculumAnswer_(text, mem);
+    if (cdn && !cdn.isFallback) {
+      deliverBotReply_(s, tid, text, isRejectedAnswer_(text, cdn.reply) ? buildClarifyingScopePrompt_(text) : cdn, null);
+      return;
+    }
+    if (cdn && cdn.isFallback) {
+      if (semanticReady) {
+        const lidSem = 'load-' + Date.now(); appendTyping(lidSem);
+        searchSemanticEmbeddings_(text).then(semRes => {
+          deliverBotReply_(s, tid, text, semRes || buildClarifyingScopePrompt_(text), lidSem);
+        }).catch(() => deliverBotReply_(s, tid, text, buildClarifyingScopePrompt_(text), lidSem));
+        return;
+      }
+      deliverBotReply_(s, tid, text, buildClarifyingScopePrompt_(text), null);
+      return;
+    }
+  }
+
+  if (hasGas_()) {
+    setStatus('Thinking...', true, 'thinking');
+    const lid = 'load-' + Date.now(); appendTyping(lid);
+    google.script.run.withSuccessHandler(res => {
+      const fb = typeof res.reply === 'string' && res.reply.indexOf('اختر من التبويبات الأساسية') !== -1;
+      deliverBotReply_(s, tid, text, (fb || isRejectedAnswer_(text, res.reply)) ? buildClarifyingScopePrompt_(text) : res, lid);
+    }).withFailureHandler(() => deliverBotReply_(s, tid, text, buildClarifyingScopePrompt_(text), lid)).askHugby(text, mem, '');
+  } else {
+    deliverBotReply_(s, tid, text, buildClarifyingScopePrompt_(text), null);
+  }
+}
+
+/* =========================================================
+   عرض الرسائل والأدوات التفاعلية (Widgets)
+   ========================================================= */
+function appendTyping(id) {
+  const a = document.getElementById('chatArea'), r = document.createElement('div');
+  r.className = 'msg-row bot'; r.id = id;
+  r.innerHTML = '<div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  a.appendChild(r); a.scrollTop = a.scrollHeight;
+}
+
+function appendMessage(text, sender, widget, skip = false, promptRef = '', isT = false) {
+  const a = document.getElementById('chatArea'), r = document.createElement('div');
+  r.className = 'msg-row ' + sender + (isT ? ' teacher-msg' : '');
+  const finalText = (sender === 'bot' && !isT) ? stripDomainPrefix_(text) : text;
+
+  if (finalText) {
+    const b = document.createElement('div'); b.className = 'bubble';
+    String(finalText).split('\n').forEach(line => {
+      if (!line.trim()) { const g = document.createElement('div'); g.className = 'msg-gap'; b.appendChild(g); return; }
+      const el = document.createElement('div'), isEn = detectMessageLang_(line) === 'en';
+      el.className = 'msg-line ' + (isEn ? 'ltr' : 'rtl');
+      el.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+      el.innerHTML = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      b.appendChild(el);
+    });
+    r.appendChild(b);
+  }
+
+  if (sender === 'bot' && widget) {
+    if (widget.type === 'quick_options' && Array.isArray(widget.options)) r.appendChild(buildQuickOptionsWidget(widget.options));
+    else if (widget.type === 'flashcards' && Array.isArray(widget.cards)) r.appendChild(buildFlashcardsWidget(widget.cards, widget.title));
+    else if (widget.type === 'mindmap' && Array.isArray(widget.branches)) r.appendChild(buildMindMapWidget(widget, false));
+    else if (widget.type === 'check') r.appendChild(buildCheckWidget(widget.question, widget.answer));
+  }
+
+  if (sender === 'bot' && finalText && !(widget && (widget.type === 'flashcards' || widget.type === 'mindmap'))) {
+    const tools = document.createElement('div'); tools.className = 'msg-tools';
+    const sp = document.createElement('button'); sp.className = 'tool-pill';
+    sp.innerHTML = '<i data-lucide="volume-2" style="width:13px;height:13px"></i> استمع بصوت Hugby';
+    sp.onclick = () => hugbySpeak(finalText);
+    tools.appendChild(sp);
+
+    if (!isT) {
+      const bar = document.createElement('div'); bar.className = 'star-rating-bar';
+      const st = document.createElement('span'); st.className = 'star-badge-text'; st.textContent = 'تقييم:';
+      for (let s = 1; s <= 5; s++) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'star-btn'; b.textContent = '★';
+        b.onclick = () => {
+          bar.querySelectorAll('.star-btn').forEach((x, i) => x.classList.toggle('active', i < s));
+          const ok = updateLearnedQAFromFeedback_(promptRef || lastUserPromptForBot, finalText, s);
+          st.textContent = ok ? ('شكراً (' + s + '★)') : (s + '/5');
+          showToast(ok ? 'شكراً! تعلّم Hugby من إجابتك' : 'تم حفظ ملاحظتك');
+        };
+        bar.appendChild(b);
+      }
+      bar.appendChild(st); tools.appendChild(bar);
+    }
+    r.appendChild(tools);
+  }
+  a.appendChild(r);
+  if (!skip) { lucide.createIcons(); a.scrollTop = a.scrollHeight; }
+}
+
+function buildQuickOptionsWidget(o) {
+  const w = document.createElement('div'); w.className = 'quick-opts-wrap';
+  o.forEach(x => {
+    const b = document.createElement('button');
+    b.className = 'quick-opt-btn' + (x.variant === 'ok' ? ' ok-btn' : (x.variant === 'help' ? ' help-btn' : ''));
+    b.textContent = x.label; b.onclick = () => sendQuick(x.prompt, !!x.fillOnly);
+    w.appendChild(b);
+  });
+  return w;
+}
+
+function buildMindMapWidget(mm, exp) {
+  const box = document.createElement('div'); box.className = 'mm-widget';
+  if (!exp) {
+    const tb = document.createElement('div'); tb.className = 'mm-toolbar';
+    tb.innerHTML = '<span class="mm-tag"><i data-lucide="network" style="width:14px;height:14px"></i> خريطة ذهنية</span>';
+    const ac = document.createElement('div'); ac.className = 'mm-actions';
+    const fb = document.createElement('button'); fb.className = 'mm-act-btn'; fb.innerHTML = '<i data-lucide="maximize-2" style="width:14px;height:14px"></i>'; fb.onclick = () => openMindMapModal(mm);
+    const pb = document.createElement('button'); pb.className = 'mm-act-btn'; pb.innerHTML = '<i data-lucide="printer" style="width:14px;height:14px"></i>'; pb.onclick = () => printMindMap(mm);
+    ac.append(fb, pb); tb.appendChild(ac); box.appendChild(tb);
+  }
+  const rt = document.createElement('div'); rt.className = 'mm-root';
+  rt.innerHTML = '<div class="mm-root-title">' + escapeHtml(mm.rootTitle) + '</div>' + (mm.rootSub ? ('<div class="mm-root-sub">' + escapeHtml(mm.rootSub) + '</div>') : '');
+  box.appendChild(rt);
+  const tr = document.createElement('div'); tr.className = 'mm-tree';
+  mm.branches.forEach((b, idx) => {
+    const br = document.createElement('div'); br.className = 'mm-branch' + ((exp || mm.branches.length <= 3 || idx === 0) ? ' open' : '');
+    const hd = document.createElement('button'); hd.type = 'button'; hd.className = 'mm-branch-head';
+    hd.innerHTML = '<span>' + escapeHtml(b.title) + '</span><span class="mm-branch-meta"><i data-lucide="chevron-down" class="mm-chev" style="width:16px;height:16px"></i></span>';
+    hd.onclick = () => br.classList.toggle('open');
+    const lv = document.createElement('div'); lv.className = 'mm-leaves';
+    (b.items || []).forEach(it => {
+      const lf = document.createElement('div'), spk = Boolean(it.isEn && (it.speak || it.label));
+      lf.className = 'mm-leaf' + (spk ? ' speakable' : '');
+      const ct = document.createElement('div'); ct.className = 'mm-leaf-content';
+      ct.innerHTML = '<div class="mm-leaf-main' + (it.isEn ? ' ltr' : '') + '">' + escapeHtml(it.label) + '</div>' + (it.sub ? ('<div class="mm-leaf-sub">' + escapeHtml(it.sub) + '</div>') : '');
+      lf.appendChild(ct); if (spk) lf.onclick = () => speakEnglishOnly(it.speak || it.label);
+      lv.appendChild(lf);
+    });
+    br.append(hd, lv); tr.appendChild(br);
+  });
+  box.appendChild(tr); return box;
+}
+function openMindMapModal(mm) { const b = document.getElementById('mmModalBody'); b.innerHTML = ''; b.appendChild(buildMindMapWidget(mm, true)); document.getElementById('mmModalPrintBtn').onclick = () => printMindMap(mm); document.getElementById('mmModal').classList.add('open'); lucide.createIcons(); }
+function closeMindMapModal() { document.getElementById('mmModal').classList.remove('open'); }
+function printMindMap(mm) { const a = document.getElementById('mmPrintArea'); a.innerHTML = ''; a.appendChild(buildMindMapWidget(mm, true)); document.body.classList.add('printing-mm'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-mm'), 300); }, 120); }
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+function printFlashcardsPdf(title, cards) {
+  const a = document.getElementById('mmPrintArea');
+  a.innerHTML = '<div dir="rtl" style="font-family:Cairo,sans-serif;"><h2>' + escapeHtml(title || 'Hugby') + '</h2><div class="pdf-fc-grid">' + cards.map(c => '<div class="pdf-fc-card"><div style="direction:ltr;font-weight:800;font-size:16px;">' + escapeHtml(c.wordEn) + '</div><div style="font-weight:700;">' + escapeHtml(c.wordAr) + '</div><div style="direction:ltr;font-size:12px;border-top:1px dashed #999;padding-top:5px;">' + escapeHtml(c.exampleEn) + '</div><div style="font-size:11.5px;color:#444;">' + escapeHtml(c.exampleAr) + '</div></div>').join('') + '</div></div>';
+  document.body.classList.add('printing-mm'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-mm'), 300); }, 120);
+}
+
+function buildFlashcardsWidget(cards, title) {
+  let idx = 0; const box = document.createElement('div'); box.className = 'fc-widget';
+  const hd = document.createElement('div'); hd.className = 'fc-head';
+  const cnt = document.createElement('span'), cat = document.createElement('span'); cat.className = 'fc-cat';
+  const pbPdf = document.createElement('button'); pbPdf.className = 'mm-act-btn'; pbPdf.innerHTML = '<i data-lucide="printer" style="width:14px;height:14px"></i>'; pbPdf.onclick = () => printFlashcardsPdf(title, cards);
+  hd.append(cnt, cat, pbPdf);
+  const bd = document.createElement('div'); bd.className = 'fc-body';
+  const wr = document.createElement('div'); wr.className = 'fc-word-row';
+  const wEn = document.createElement('span'); wEn.className = 'fc-word-en';
+  const ab = document.createElement('button'); ab.className = 'fc-audio-btn'; ab.innerHTML = '<i data-lucide="volume-2" style="width:16px;height:16px"></i>';
+  wr.append(wEn, ab);
+  const wAr = document.createElement('div'); wAr.className = 'fc-word-ar';
+  const eb = document.createElement('div'); eb.className = 'fc-example-box';
+  const eEn = document.createElement('div'); eEn.className = 'fc-ex-en';
+  const eAr = document.createElement('div'); eAr.className = 'fc-ex-ar';
+  eb.append(eEn, eAr); bd.append(wr, wAr, eb);
+  const nv = document.createElement('div'); nv.className = 'fc-nav';
+  const pb = document.createElement('button'); pb.className = 'fc-nav-btn'; pb.textContent = 'السابق';
+  const nb = document.createElement('button'); nb.className = 'fc-nav-btn'; nb.textContent = 'التالي';
+  nv.append(pb, nb); box.append(hd, bd, nv);
+  function render() {
+    const c = cards[idx];
+    cnt.textContent = 'بطاقة ' + (idx + 1) + ' من ' + cards.length;
+    cat.textContent = c.category || c.seq;
+    wEn.textContent = c.wordEn; wAr.textContent = c.wordAr;
+    eEn.textContent = c.exampleEn; eAr.textContent = c.exampleAr;
+    ab.onclick = () => speakEnglishOnly(c.wordEn + '. ' + c.exampleEn);
+  }
+  pb.onclick = () => { idx = (idx - 1 + cards.length) % cards.length; render(); };
+  nb.onclick = () => { idx = (idx + 1) % cards.length; render(); };
+  render(); return box;
+}
+
+function buildCheckWidget(q, ans) {
+  const box = document.createElement('div'); box.className = 'check-widget';
+  box.innerHTML = '<div class="check-title">اختبر فهمك:</div><div class="check-q">' + escapeHtml(q) + '</div>';
+  const row = document.createElement('div'); row.className = 'check-input-row';
+  const inp = document.createElement('input'); inp.className = 'check-input'; inp.placeholder = 'Write answer...';
+  const btn = document.createElement('button'); btn.className = 'check-btn'; btn.textContent = 'تحقق';
+  row.append(inp, btn);
+  const fb = document.createElement('div'); fb.className = 'check-feedback';
+  const verify = () => {
+    const u = inp.value.trim().toLowerCase(), ok = u === String(ans || '').trim().toLowerCase();
+    if (!u) return;
+    fb.className = ok ? 'check-feedback ok' : 'check-feedback err';
+    fb.textContent = ok ? ('أحسنت! (' + ans + ')') : ('الجواب الصحيح: ' + ans);
+    if (ok) awardXp_(15, 'إجابة صحيحة');
+  };
+  btn.onclick = verify; inp.onkeypress = e => { if (e.key === 'Enter') verify(); };
+  box.append(row, fb); return box;
+}
+
+/* =========================================================
+   الصوت، المظهر، والإشعارات
+   ========================================================= */
+function speakEnglishOnly(t) {
+  if (isMuted || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const m = new SpeechSynthesisUtterance(t); m.lang = 'en-US'; m.rate = botConfig.VOICE_RATE_EN || 0.85;
+  window.speechSynthesis.speak(m);
+}
+function hugbySpeak(t) {
+  if (isMuted || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const c = String(t || '').replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').trim();
+  const m = new SpeechSynthesisUtterance(c); m.lang = /[\u0600-\u06FF]/.test(c) ? 'ar-SA' : 'en-US';
+  window.speechSynthesis.speak(m);
+}
+function startVoiceInput() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return showToast('المتصفح لا يدعم الإدخال الصوتي');
+  const rec = new SR(); rec.lang = 'ar-DZ';
+  const btn = document.getElementById('btnMic'); btn.classList.add('recording');
+  rec.onresult = e => { document.getElementById('chatInput').value = e.results[0][0].transcript; btn.classList.remove('recording'); sendMessage(); };
+  rec.onerror = rec.onend = () => btn.classList.remove('recording');
+  rec.start();
+}
+function toggleMute() {
+  isMuted = !isMuted;
+  if (isMuted) { window.speechSynthesis.cancel(); stopWelcomeAudio_(); }
+  document.getElementById('muteLabel').textContent = isMuted ? 'مكتوم' : 'الصوت مفعّل';
+  const mw = document.getElementById('muteIconWrap');
+  if (mw) mw.innerHTML = '<i data-lucide="' + (isMuted ? 'volume-x' : 'volume-2') + '" style="width:19px;height:19px"></i>';
+  lucide.createIcons();
+}
+function initTheme() { const s = localStorage.getItem('hugby_theme_bw_v1') || 'light'; document.documentElement.setAttribute('data-theme', s); updateThemeUI(s); }
+function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('hugby_theme_bw_v1', n); updateThemeUI(n); if (redrawStaticDots) redrawStaticDots(); }
+function updateThemeUI(t) {
+  const d = t === 'dark';
+  document.getElementById('themeLabel').textContent = d ? 'الوضع النهاري' : 'الوضع الداكن';
+  const w = document.getElementById('themeIconWrap'); if (w) w.innerHTML = '<i data-lucide="' + (d ? 'sun' : 'moon') + '" style="width:19px;height:19px"></i>';
+  const tw = document.getElementById('topThemeIconWrap'); if (tw) tw.innerHTML = '<i data-lucide="' + (d ? 'sun' : 'moon') + '" style="width:17px;height:17px"></i>';
+  lucide.createIcons();
+}
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2300); }
+</script>
+</body>
+</html>
