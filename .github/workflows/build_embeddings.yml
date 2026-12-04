@@ -1,0 +1,62 @@
+name: Hugby Auto-Embeddings Factory
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'kb_data/**'
+      - 'teacher_data/**'
+      - 'hugby_db.json'
+      - 'scripts/build_embeddings.mjs'
+      - 'scripts/package.json'
+      - '.github/workflows/build_embeddings.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hugby-embeddings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-embeddings:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache model & script dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            .transformers-cache
+            scripts/node_modules
+          key: hugby-emb-${{ runner.os }}-${{ hashFiles('scripts/package.json') }}
+
+      - name: Install dependencies
+        working-directory: scripts
+        run: npm install --no-audit --no-fund
+
+      - name: Build embeddings.json
+        run: node scripts/build_embeddings.mjs
+
+      - name: Commit & push updated embeddings.json
+        run: |
+          if git diff --quiet embeddings.json; then
+            echo "No changes to embeddings.json"
+            exit 0
+          fi
+          git config user.name "Hugby Bot"
+          git config user.email "hugby-bot@users.noreply.github.com"
+          git add embeddings.json
+          git commit -m "Auto-update embeddings.json [skip ci]"
+          git push
