@@ -46,17 +46,18 @@ jobs:
         working-directory: scripts
         run: npm install --no-audit --no-fund
 
-      - name: Build embeddings.json
+      - name: Build sharded embeddings
         run: node scripts/build_embeddings.mjs
 
-      - name: Commit & push updated embeddings.json
+      - name: Commit & push updated embeddings shards
         run: |
-          if git diff --quiet embeddings.json; then
-            echo "No changes to embeddings.json"
+          git status --short
+          if [ -z "$(git status --porcelain emb_manifest.json emb_data)" ]; then
+            echo "No changes to emb_manifest.json or emb_data/"
             exit 0
           fi
           git config user.name "Hugby Bot"
           git config user.email "hugby-bot@users.noreply.github.com"
-          git add embeddings.json
-          git commit -m "Auto-update embeddings.json [skip ci]"
+          git add emb_manifest.json emb_data
+          git commit -m "Auto-update sharded embeddings [skip ci]"
           git push
